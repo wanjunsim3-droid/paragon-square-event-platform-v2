@@ -906,6 +906,7 @@
               </div>
             </div>
 
+            <div class="control-row"><span style="font-size:11.5px;color:var(--muted);font-weight:700;">포스터 효과</span><div class="chip-group" id="previewEffectChips" role="group" aria-label="포스터 효과"><button class="chip active" data-effect="none" type="button" aria-pressed="true">효과 없음</button><button class="chip" data-effect="snow" type="button" aria-pressed="false">눈 내림</button><button class="chip" data-effect="confetti" type="button" aria-pressed="false">축포</button></div></div>
             <div class="canvas-wrap">
               <canvas id="previewCanvas" width="1080" height="1350"></canvas>
             </div>
@@ -1013,6 +1014,7 @@
               <button class="chip" data-bg="2" type="button">사진 3</button>
             </div>
           </div>
+          <div class="control-row"><span style="font-size:11.5px;color:var(--muted);font-weight:700;">포스터 효과</span><div class="chip-group" id="modalEffectChips" role="group" aria-label="포스터 효과"><button class="chip active" data-effect="none" type="button" aria-pressed="true">효과 없음</button><button class="chip" data-effect="snow" type="button" aria-pressed="false">눈 내림</button><button class="chip" data-effect="confetti" type="button" aria-pressed="false">축포</button></div></div>
           <div class="canvas-wrap">
             <canvas id="modalCanvas" width="1080" height="1350"></canvas>
           </div>
@@ -1159,6 +1161,7 @@
       previewTheme: "gold",
       previewRatio: "4:5",
       previewBg: 0,
+      previewEffect: "none",
       captionChannel: "insta",
       draftPhotos: [null, null, null],
       adminFilter: "all",
@@ -1166,7 +1169,8 @@
       activeModalId: null,
       modalTheme: "gold",
       modalRatio: "4:5",
-      modalBg: 0
+      modalBg: 0,
+      modalEffect: "none"
     };
 
     // 텍스트 겹침 없는 그래픽/일러스트 기반 샘플 배경 SVG 생성
@@ -1463,7 +1467,69 @@
       return y + chosenLines.length * lh;
     }
 
+    // Effects are transient view state: the shared record schema remains unchanged.
+    const posterViews = new WeakMap();
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function posterView(canvas) {
+      if (!posterViews.has(canvas)) posterViews.set(canvas, { base: document.createElement("canvas"), version: 0, raf: 0, last: 0, time: 0, ready: Promise.resolve(), effect: "none" });
+      return posterViews.get(canvas);
+    }
+    function canAnimate(canvas) {
+      return !document.hidden && (canvas.id === "modalCanvas" ? document.getElementById("promoModal").classList.contains("open") : document.getElementById("panel-apply").classList.contains("active"));
+    }
+    function stopPoster(canvas) {
+      const view = posterView(canvas);
+      if (view.raf) cancelAnimationFrame(view.raf);
+      view.raf = 0; view.last = 0;
+    }
+    function paintPoster(canvas) {
+      const view = posterView(canvas), base = view.base;
+      if (!base.width || !base.height) return;
+      if (canvas.width !== base.width || canvas.height !== base.height) { canvas.width = base.width; canvas.height = base.height; }
+      const ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H); ctx.drawImage(base, 0, 0);
+      if (view.effect === "none") return;
+      // Restrict particles to narrow side gutters, preserving every text block.
+      const count = view.effect === "snow" ? 28 : 24;
+      const colors = ["#ffd56a", "#ff849e", "#8bdcff", "#c9b3ff", "#a4f3c5"];
+      ctx.save();
+      for (let i = 0; i < count; i++) {
+        const seed = (i * 73 + 19) % 101, side = i % 2;
+        const x = side ? W - 12 - (seed % 48) : 12 + (seed % 48);
+        const speed = view.effect === "snow" ? 38 + seed % 37 : 65 + seed % 64;
+        const y = ((i * 173 + view.time * speed / 1000) % (H + 30)) - 15;
+        ctx.globalAlpha = view.effect === "snow" ? 0.58 : 0.72;
+        if (view.effect === "snow") {
+          ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x + Math.sin(view.time / 1300 + i) * 7, y, 2 + seed % 5, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = colors[i % colors.length]; ctx.save(); ctx.translate(x, y); ctx.rotate(i + view.time / 1100); ctx.fillRect(-4, -7, 8, 14); ctx.restore();
+        }
+      }
+      ctx.restore();
+    }
+    function refreshPosterAnimation(canvas) {
+      const view = posterView(canvas); stopPoster(canvas); paintPoster(canvas);
+      if (view.effect === "none" || reducedMotion.matches || !canAnimate(canvas)) return;
+      const tick = now => {
+        view.raf = 0;
+        if (!canAnimate(canvas) || view.effect === "none" || reducedMotion.matches) { view.last = 0; return; }
+        if (!view.last || now - view.last >= 40) { if (view.last) view.time += Math.min(now - view.last, 100); view.last = now; paintPoster(canvas); }
+        view.raf = requestAnimationFrame(tick);
+      };
+      view.raf = requestAnimationFrame(tick);
+    }
+    function setPosterEffect(canvas, effect) {
+      const view = posterView(canvas); view.effect = effect; view.time = 0; refreshPosterAnimation(canvas);
+    }
+    function syncPosterVisibility() {
+      ["previewCanvas", "modalCanvas"].forEach(id => refreshPosterAnimation(document.getElementById(id)));
+    }
+    document.addEventListener("visibilitychange", syncPosterVisibility);
+    if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", syncPosterVisibility);
+
     function drawPoster(canvas, data, themeKey, ratioKey, bgIndex) {
+      const target = canvas, view = posterView(target), version = ++view.version;
+      canvas = document.createElement("canvas");
       const theme = Object.hasOwn(THEMES, themeKey) ? THEMES[themeKey] : THEMES.gold;
       const W = 1080;
       const isStory = ratioKey === "9:16";
@@ -1472,7 +1538,10 @@
       canvas.height = H;
       const ctx = canvas.getContext("2d");
 
+      let resolveReady;
+      view.ready = new Promise(resolve => { resolveReady = resolve; });
       const finish = (img) => {
+        if (version !== view.version) { resolveReady(); return; }
         const grad = ctx.createLinearGradient(0, 0, W, H);
         grad.addColorStop(0, theme.bg1);
         grad.addColorStop(1, theme.bg2);
@@ -1578,6 +1647,9 @@
         ctx.font = "800 26px sans-serif";
         ctx.fillText(`문의: ${data.eventInquiry || data.storePhone || "010-0000-0000"}`, W - 94, footerY + 43);
         ctx.textAlign = "left";
+        view.base = canvas;
+        refreshPosterAnimation(target);
+        resolveReady();
       };
 
       const photos = Array.isArray(data.photos) ? data.photos : [];
@@ -1592,7 +1664,11 @@
       }
     }
 
-    function downloadCanvasPng(canvas, filename) {
+    async function downloadCanvasPng(canvas, filename) {
+      const view = posterView(canvas);
+      let pending;
+      do { pending = view.ready; await pending; } while (pending !== view.ready);
+      paintPoster(canvas);
       const a = document.createElement("a");
       a.href = canvas.toDataURL("image/png");
       a.download = filename;
@@ -1720,6 +1796,7 @@
     function syncChipGroup(selector, key, val) {
       document.querySelectorAll(`${selector} .chip`).forEach(ch => {
         ch.classList.toggle("active", ch.dataset[key] === val);
+        if (key === "effect") ch.setAttribute("aria-pressed", String(ch.dataset[key] === val));
       });
     }
 
@@ -1803,6 +1880,7 @@
       document.querySelectorAll(".tab-panel").forEach(panel => {
         panel.classList.toggle("active", panel.id === `panel-${tab}`);
       });
+      syncPosterVisibility();
       if (tab === "admin") { setAuthUI(); if (adminToken) refreshRecords(); }
       if (tab === "apply") updatePreview();
     }
@@ -1939,6 +2017,9 @@
       state.modalTheme = Object.hasOwn(THEMES, rec.theme) ? rec.theme : "gold";
       state.modalRatio = ["4:5", "1:1", "9:16"].includes(rec.ratio) ? rec.ratio : "4:5";
       state.modalBg = 0;
+      state.modalEffect = "none";
+      syncChipGroup("#modalEffectChips", "effect", "none");
+      setPosterEffect(document.getElementById("modalCanvas"), "none");
 
       document.getElementById("promoModalTitle").textContent = `${rec.storeName} (${rec.storeUnit})`;
       document.getElementById("promoModalSub").textContent = `${STATUS_META[rec.status].label} · ${rec.eventTitle} · 대상 계정 ${TARGET_IG_HANDLE}`;
@@ -1953,11 +2034,16 @@
 
       drawPoster(document.getElementById("modalCanvas"), rec, state.modalTheme, state.modalRatio, state.modalBg);
       document.getElementById("promoModal").classList.add("open");
+      syncPosterVisibility();
     }
 
     function closePromoModal() {
       document.getElementById("promoModal").classList.remove("open");
       state.activeModalId = null;
+      const canvas = document.getElementById("modalCanvas"), view = posterView(canvas);
+      view.version++; stopPoster(canvas);
+      view.base.width = 0; view.base.height = 0;
+      canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
     }
 
     function csvCell(value) {
@@ -2082,6 +2168,13 @@
       });
 
       document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+
+      [["previewEffectChips", "previewCanvas", "previewEffect"], ["modalEffectChips", "modalCanvas", "modalEffect"]].forEach(([group, canvasId, key]) => {
+        document.querySelectorAll("#" + group + " .chip").forEach(ch => ch.addEventListener("click", () => {
+          state[key] = ch.dataset.effect; syncChipGroup("#" + group, "effect", state[key]);
+          setPosterEffect(document.getElementById(canvasId), state[key]);
+        }));
+      });
 
       // Modal events
       document.getElementById("btnCloseModal").addEventListener("click", closePromoModal);
