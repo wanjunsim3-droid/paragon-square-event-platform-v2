@@ -783,7 +783,8 @@
             <div class="form-grid">
               <div class="form-group">
                 <label for="storeName">매장명 *</label>
-                <input id="storeName" class="input" placeholder="예: 파라곤 브루하우스" />
+                <input id="storeName" class="input" placeholder="예: 파라곤 브루하우스" aria-describedby="storeNameHelp" />
+                <small id="storeNameHelp" style="color:var(--muted);line-height:1.45;">입력한 매장명은 포스터와 홍보 문구에 자동으로 반영됩니다.</small>
               </div>
               <div class="form-group">
                 <label for="storeUnit">호수 *</label>
@@ -1489,20 +1490,38 @@
       const ctx = canvas.getContext("2d"), W = canvas.width, H = canvas.height;
       ctx.clearRect(0, 0, W, H); ctx.drawImage(base, 0, 0);
       if (view.effect === "none") return;
-      // Restrict particles to narrow side gutters, preserving every text block.
-      const count = view.effect === "snow" ? 28 : 24;
+      // Distribute particles across the whole poster. Keep text/card zones quieter,
+      // while a subtle dark halo makes white snow legible over bright photographs.
+      const snow = view.effect === "snow";
+      const count = snow ? Math.round(100 * H / 1080) : Math.round(72 * H / 1080);
       const colors = ["#ffd56a", "#ff849e", "#8bdcff", "#c9b3ff", "#a4f3c5"];
+      const story = H === 1920, square = H === 1080;
+      const badgeY = story ? 250 : 78;
+      const topY = story ? 530 : (square ? 245 : 335);
+      const cardY = H - (story ? 800 : (square ? 415 : 475));
+      const cardH = square ? 236 : 276;
+      const footerY = H - (story ? 400 : 142);
+      const quiet = (x, y) => x > 65 && x < W - 65 && (
+        (y > badgeY - 12 && y < badgeY + 68) ||
+        (y > topY - 40 && y < topY + 330) ||
+        (y > cardY - 8 && y < cardY + cardH + 8) ||
+        (y > footerY - 8 && y < footerY + 76));
+      const hash = n => { const v = Math.sin(n * 127.1 + 31.7) * 43758.5453; return v - Math.floor(v); };
       ctx.save();
       for (let i = 0; i < count; i++) {
-        const seed = (i * 73 + 19) % 101, side = i % 2;
-        const x = side ? W - 12 - (seed % 48) : 12 + (seed % 48);
-        const speed = view.effect === "snow" ? 38 + seed % 37 : 65 + seed % 64;
-        const y = ((i * 173 + view.time * speed / 1000) % (H + 30)) - 15;
-        ctx.globalAlpha = view.effect === "snow" ? 0.58 : 0.72;
-        if (view.effect === "snow") {
-          ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x + Math.sin(view.time / 1300 + i) * 7, y, 2 + seed % 5, 0, Math.PI * 2); ctx.fill();
+        const seed = hash(i + 1), speed = snow ? 26 + hash(i + 200) * 34 : 45 + hash(i + 200) * 55;
+        const x = 16 + hash(i + 100) * (W - 32) + Math.sin(view.time / 1800 + i) * (snow ? 9 : 15);
+        const y = ((hash(i + 400) * (H + 40) + view.time * speed / 1000) % (H + 40)) - 20;
+        const subdued = quiet(x, y);
+        ctx.globalAlpha = snow ? (subdued ? 0.17 : 0.85) : (subdued ? 0.16 : 0.82);
+        if (snow) {
+          const radius = (subdued ? 2.5 : 4) + seed * (subdued ? 2 : 5);
+          ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(23,48,72,0.8)"; ctx.shadowBlur = 4;
+          ctx.beginPath(); ctx.arc(x, y, radius, 0, Math.PI * 2); ctx.fill();
+          ctx.shadowBlur = 0;
         } else {
-          ctx.fillStyle = colors[i % colors.length]; ctx.save(); ctx.translate(x, y); ctx.rotate(i + view.time / 1100); ctx.fillRect(-4, -7, 8, 14); ctx.restore();
+          ctx.fillStyle = colors[i % colors.length]; ctx.save(); ctx.translate(x, y);
+          ctx.rotate(i + view.time / 1100); ctx.fillRect(-4, -8, 8, 16); ctx.restore();
         }
       }
       ctx.restore();
