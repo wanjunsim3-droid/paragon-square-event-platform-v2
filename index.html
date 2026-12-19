@@ -1,0 +1,2171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>별내역 파라곤스퀘어 | 이벤트 신청 · 상인회 승인 즉시 홍보 플랫폼</title>
+  <style>
+    :root {
+      --bg: #070c18;
+      --bg-soft: #0d1526;
+      --card: #111b30;
+      --card-2: #17233d;
+      --line: #253453;
+      --line-soft: #1d2a45;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --subtle: #64748b;
+      --gold: #f59e0b;
+      --gold-2: #fbbf24;
+      --gold-bg: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.14);
+      --rose: #f43f5e;
+      --rose-bg: rgba(244, 63, 94, 0.14);
+      --insta: #e1306c;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #13203d 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 12, 24, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--gold-2), #b45309);
+      color: #0b1120;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.28);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 1px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.16s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(217, 119, 6, 0.16));
+      color: var(--gold-2);
+      box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-count {
+      background: var(--gold);
+      color: #0b1120;
+      border-radius: 999px;
+      padding: 1px 7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { border-color: #3b527f; background: #1e2e4f; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-2), #d97706);
+      color: #0a0f1d;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.24);
+    }
+    .btn-primary:hover { filter: brightness(1.06); background: linear-gradient(135deg, var(--gold-2), #d97706); }
+    .btn-insta {
+      background: linear-gradient(135deg, #f58529, #dd2a7b 55%, #8134af);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(221, 42, 123, 0.28);
+    }
+    .btn-insta:hover { filter: brightness(1.07); }
+    .btn-green {
+      background: linear-gradient(135deg, #34d399, #059669);
+      color: #052e16;
+      border-color: transparent;
+    }
+    .btn-green:hover { filter: brightness(1.06); }
+    .btn-danger {
+      background: var(--rose-bg);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+    .btn-danger:hover { background: rgba(244, 63, 94, 0.24); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+    .btn-block { width: 100%; }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .flow-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(221, 42, 123, 0.08));
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: var(--radius);
+      padding: 13px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .flow-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .flow-pill {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+    }
+    .flow-pill strong { color: var(--gold-2); }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .apply-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(340px, 0.9fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--card), rgba(13, 21, 38, 0.96));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--gold-bg);
+      color: var(--gold-2);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      font-size: 12px;
+      margin-right: 6px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 5px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input, select.input, textarea.input {
+      width: 100%;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.14); }
+    textarea.input { resize: vertical; min-height: 76px; }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .photo-slot {
+      position: relative;
+      border: 1.5px dashed #35496e;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      transition: 0.15s ease;
+    }
+    .photo-slot:hover, .photo-slot.dragover {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .photo-slot .slot-label {
+      position: relative;
+      z-index: 2;
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+    .photo-slot .slot-sub {
+      position: relative;
+      z-index: 2;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .photo-slot.has-img .slot-overlay {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      background: linear-gradient(transparent, rgba(7, 12, 24, 0.92));
+      padding: 14px 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      z-index: 2;
+    }
+    .photo-remove {
+      position: absolute;
+      top: 6px; right: 6px;
+      z-index: 3;
+      width: 24px; height: 24px;
+      border-radius: 999px;
+      border: 0;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      cursor: pointer;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .concept-card {
+      border: 1.5px solid var(--line);
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 12px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .concept-card:hover { border-color: #46608f; }
+    .concept-card.selected {
+      border-color: var(--gold);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.14), rgba(13, 21, 38, 0.96));
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+    }
+    .concept-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--gold-2);
+    }
+    .concept-card h4 { margin: 0; font-size: 13.5px; }
+    .concept-meta {
+      margin: 0;
+      padding-left: 0;
+      list-style: none;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: grid;
+      gap: 3px;
+    }
+    .concept-meta strong { color: #cbd5e1; }
+
+    .sticky-col {
+      position: sticky;
+      top: 84px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 5px; }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--bg-soft);
+      color: var(--muted);
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--gold-bg);
+      color: var(--gold-2);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .canvas-wrap {
+      background: #050911;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 10px;
+    }
+    .canvas-wrap canvas {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .copy-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      min-height: 115px;
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 8px;
+    }
+
+    /* Admin KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .kpi-card:hover { border-color: #46608f; transform: translateY(-1px); }
+    .kpi-card.active { box-shadow: 0 0 0 1.5px var(--gold); }
+    .kpi-label { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .kpi-value { font-size: 28px; font-weight: 900; margin-top: 4px; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 11.5px; color: var(--subtle); margin-top: 2px; }
+    .kpi-wait .kpi-value { color: var(--gold-2); }
+    .kpi-ready .kpi-value { color: var(--blue); }
+    .kpi-live .kpi-value { color: var(--green); }
+    .kpi-reject .kpi-value { color: #fb7185; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .kanban-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(260px, 1fr));
+      gap: 14px;
+      align-items: start;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+
+    .kanban-col {
+      background: rgba(13, 21, 38, 0.72);
+      border: 1px solid var(--line-soft);
+      border-radius: var(--radius);
+      padding: 12px;
+      min-height: 220px;
+    }
+
+    .col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .st-pending { background: var(--gold-bg); color: var(--gold-2); }
+    .st-approved { background: var(--blue-bg); color: #7dd3fc; }
+    .st-published { background: var(--green-bg); color: #6ee7b7; }
+    .st-rejected { background: var(--rose-bg); color: #fda4af; }
+
+    .store-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .store-card-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: start;
+    }
+    .store-name { font-size: 14px; font-weight: 800; margin: 0; }
+    .store-meta { font-size: 11.5px; color: var(--muted); }
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .thumb-strip img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid var(--line-soft);
+    }
+    .store-benefit {
+      background: var(--bg-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 7px 9px;
+      font-size: 12px;
+      color: #e2e8f0;
+    }
+    .store-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th { background: var(--bg-soft); color: var(--muted); font-weight: 700; white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--subtle);
+      font-size: 12.5px;
+      padding: 26px 10px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 960px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62);
+      padding: 20px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+    .modal-header h3 { margin: 0; font-size: 16px; font-weight: 800; }
+    .account-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #f58529, #dd2a7b 60%, #8134af);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .quick-flow {
+      display: grid;
+      gap: 8px;
+      background: var(--bg-soft);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .quick-flow-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold-2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quick-step-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .quick-step-row .btn { flex: 1; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--gold);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 120;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .apply-grid, .modal-grid { grid-template-columns: 1fr; }
+      .sticky-col { position: static; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kanban-grid { grid-template-columns: repeat(2, minmax(260px, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 14px; }
+      .form-grid, .photo-grid, .concept-grid, .kpi-grid, .kanban-grid { grid-template-columns: 1fr; }
+      .header-inner { padding: 12px 14px; }
+      .nav-tabs { width: 100%; }
+      .tab-btn { flex: 1; justify-content: center; padding: 8px 8px; font-size: 12px; }
+      .quick-step-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">PS</div>
+        <div>
+          <h1>별내역 파라곤스퀘어</h1>
+          <p>이벤트 신청 · 상인회 승인 즉시 홍보 플랫폼</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="화면 전환">
+        <button class="tab-btn active" data-tab="apply" type="button">사장님 신청</button>
+        <button class="tab-btn" data-tab="admin" type="button">
+          상인회 승인 · 홍보 보드
+          <span class="badge-count" id="navPendingBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-sm" id="btnNewStore" type="button">+ 새 매장 등록</button>
+        <button class="btn btn-sm" id="btnResetSample" type="button">샘플 초기화</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="flow-banner">
+      <div class="flow-steps">
+        <span class="flow-pill"><strong>1. 매장 사진 3장 접수</strong> (사장님)</span>
+        <span>→</span>
+        <span class="flow-pill"><strong>2. 상인회 승인</strong></span>
+        <span>→</span>
+        <span class="flow-pill"><strong>3. @wanjunsim 바로올리기</strong> (포스터·캡션 즉시 실행)</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);">10초 업로드 모드 · 브라우저 자동 저장</div>
+    </div>
+
+    <!-- Tab 1: 사장님 신청 -->
+    <section id="panel-apply" class="tab-panel active">
+      <div class="apply-grid">
+        <div>
+          <div class="card">
+            <h2 class="card-title"><span><span class="step-num">1</span>매장 기본 정보</span></h2>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="storeName">매장명 *</label>
+                <input id="storeName" class="input" placeholder="예: 파라곤 브루하우스" />
+              </div>
+              <div class="form-group">
+                <label for="storeUnit">호수 *</label>
+                <input id="storeUnit" class="input" placeholder="예: C182" />
+              </div>
+              <div class="form-group">
+                <label for="storeCategory">업종</label>
+                <input id="storeCategory" class="input" placeholder="예: 호프/수제맥주, 화덕피자, 카페" />
+              </div>
+              <div class="form-group">
+                <label for="storePhone">연락처 (예약·문의)</label>
+                <input id="storePhone" class="input" placeholder="예: 010-0000-0000" />
+              </div>
+              <div class="form-group full">
+                <label for="storeGoal">이벤트 목표</label>
+                <select id="storeGoal" class="input">
+                  <option value="단체 예약">단체 예약 확대</option>
+                  <option value="신규 유입">신규 고객 유입</option>
+                  <option value="비수기·저녁 2차 활성화">비수기·저녁 2차 활성화</option>
+                  <option value="재방문">단골 재방문 유도</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">
+              <span><span class="step-num">2</span>매장 사진 3장 업로드</span>
+              <span style="font-size:11.5px;font-weight:600;color:var(--muted);">클릭 또는 드래그앤드롭</span>
+            </h2>
+            <div class="photo-grid" id="photoGrid">
+              <div class="photo-slot" data-slot="0">
+                <input type="file" accept="image/*" hidden />
+                <div class="slot-label">1. 메뉴판·대표 상품</div>
+                <div class="slot-sub">사진 추가하기</div>
+              </div>
+              <div class="photo-slot" data-slot="1">
+                <input type="file" accept="image/*" hidden />
+                <div class="slot-label">2. 매장 내부·강점 공간</div>
+                <div class="slot-sub">사진 추가하기</div>
+              </div>
+              <div class="photo-slot" data-slot="2">
+                <input type="file" accept="image/*" hidden />
+                <div class="slot-label">3. 가게 정문·외관</div>
+                <div class="slot-sub">사진 추가하기</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title"><span><span class="step-num">3</span>이벤트 콘셉트 3종 비교 · 선택</span></h2>
+            <div class="concept-grid" id="conceptGrid"></div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title"><span><span class="step-num">4</span>행사 내용 커스터마이징</span></h2>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="eventTitle">행사명 *</label>
+                <input id="eventTitle" class="input" placeholder="예: 단체 모임 환영! 웰컴 안주 무료" />
+              </div>
+              <div class="form-group full">
+                <label for="eventCondition">대상 조건</label>
+                <input id="eventCondition" class="input" placeholder="예: 평일·주말 6인 이상 사전 예약 시" />
+              </div>
+              <div class="form-group">
+                <label for="benefit1">혜택 1 *</label>
+                <input id="benefit1" class="input" placeholder="예: 안주 플래터 1개 무료 제공" />
+              </div>
+              <div class="form-group">
+                <label for="benefit2">혜택 2</label>
+                <input id="benefit2" class="input" placeholder="예: 첫 주문 생맥주 2잔 서비스" />
+              </div>
+              <div class="form-group">
+                <label for="eventPeriod">행사 기간</label>
+                <input id="eventPeriod" class="input" placeholder="예: 상시 진행 ~ 예산 소진 시" />
+              </div>
+              <div class="form-group">
+                <label for="eventInquiry">문의·예약 번호</label>
+                <input id="eventInquiry" class="input" placeholder="예: 010-0000-0000" />
+              </div>
+            </div>
+            <div style="margin-top:14px;">
+              <button class="btn btn-primary btn-block" id="btnSubmitApplication" type="button">
+                신청 제출 (상인회 승인 대기)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sticky-col">
+          <div class="card">
+            <h2 class="card-title">
+              <span>실시간 포스터 미리보기</span>
+              <button class="btn btn-sm btn-primary" id="btnDownloadPreviewPng" type="button">PNG 다운로드</button>
+            </h2>
+
+            <div class="control-row">
+              <div class="chip-group" id="themeChips">
+                <button class="chip active" data-theme="gold" type="button">웜골드</button>
+                <button class="chip" data-theme="charcoal" type="button">차콜</button>
+                <button class="chip" data-theme="vivid" type="button">비비드</button>
+                <button class="chip" data-theme="navy" type="button">네이비</button>
+              </div>
+              <div class="chip-group" id="ratioChips">
+                <button class="chip active" data-ratio="4:5" type="button">4:5</button>
+                <button class="chip" data-ratio="1:1" type="button">1:1</button>
+              </div>
+            </div>
+
+            <div class="control-row" style="margin-top:-4px;">
+              <span style="font-size:11.5px;color:var(--muted);font-weight:700;">배경 사진</span>
+              <div class="chip-group" id="photoBgChips">
+                <button class="chip active" data-bg="0" type="button">사진 1</button>
+                <button class="chip" data-bg="1" type="button">사진 2</button>
+                <button class="chip" data-bg="2" type="button">사진 3</button>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="previewCanvas" width="1080" height="1350"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">
+              <span>자동 생성 홍보 문구</span>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <a class="btn btn-sm btn-insta" href="https://www.instagram.com/wanjunsim/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">@wanjunsim 열기 ↗</a>
+                <button class="btn btn-sm" id="btnCopyCaption" type="button">원클릭 복사</button>
+              </div>
+            </h2>
+            <div class="chip-group" id="captionChannelChips" style="margin-bottom:8px;">
+              <button class="chip active" data-channel="insta" type="button">인스타그램 (@wanjunsim)</button>
+              <button class="chip" data-channel="naver" type="button">네이버 플레이스</button>
+              <button class="chip" data-channel="sms" type="button">문자(SMS)</button>
+            </div>
+            <div class="copy-box" id="captionPreview"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Tab 2: 상인회 승인 · 홍보 보드 -->
+    <section id="panel-admin" class="tab-panel">
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-wait" data-filter="pending">
+          <div class="kpi-label">승인 대기</div>
+          <div class="kpi-value" id="kpiPending">0</div>
+          <div class="kpi-sub">클릭해서 승인할 매장만 보기</div>
+        </div>
+        <div class="kpi-card kpi-ready" data-filter="approved">
+          <div class="kpi-label">승인 완료 · 홍보 준비</div>
+          <div class="kpi-value" id="kpiApproved">0</div>
+          <div class="kpi-sub">@wanjunsim 바로올리기 대기</div>
+        </div>
+        <div class="kpi-card kpi-live" data-filter="published">
+          <div class="kpi-label">인스타 홍보 중</div>
+          <div class="kpi-value" id="kpiPublished">0</div>
+          <div class="kpi-sub">@wanjunsim 게시 완료</div>
+        </div>
+        <div class="kpi-card kpi-reject" data-filter="rejected">
+          <div class="kpi-label">반려/보완 요청</div>
+          <div class="kpi-value" id="kpiRejected">0</div>
+          <div class="kpi-sub">사진·문구 수정 필요</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input id="adminSearch" class="input" style="width:240px;" placeholder="매장명·호수·업종 검색" />
+          <button class="btn btn-sm" id="btnClearFilter" type="button">전체 보기</button>
+        </div>
+        <div class="toolbar-right">
+          <div class="chip-group" id="viewChips">
+            <button class="chip active" data-view="kanban" type="button">칸반 보드</button>
+            <button class="chip" data-view="list" type="button">리스트 뷰</button>
+          </div>
+          <button class="btn btn-sm" id="btnExportCsv" type="button">CSV 내보내기</button>
+        </div>
+      </div>
+
+      <div id="adminBoardContainer"></div>
+    </section>
+  </main>
+
+  <!-- @wanjunsim 바로올리기 인스타 즉시 홍보 패키지 모달 -->
+  <div class="modal-backdrop" id="promoModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle">
+      <div class="modal-header">
+        <div>
+          <h3>
+            <span id="promoModalTitle">인스타 즉시 홍보 패키지</span>
+            <span class="account-tag">@wanjunsim 바로올리기</span>
+          </h3>
+          <div id="promoModalSub" style="font-size:12px;color:var(--muted);margin-top:3px;"></div>
+        </div>
+        <button class="btn btn-sm" id="btnCloseModal" type="button">닫기</button>
+      </div>
+
+      <div class="modal-grid">
+        <div>
+          <div class="control-row">
+            <div class="chip-group" id="modalThemeChips">
+              <button class="chip active" data-theme="gold" type="button">웜골드</button>
+              <button class="chip" data-theme="charcoal" type="button">차콜</button>
+              <button class="chip" data-theme="vivid" type="button">비비드</button>
+              <button class="chip" data-theme="navy" type="button">네이비</button>
+            </div>
+            <div class="chip-group" id="modalRatioChips">
+              <button class="chip active" data-ratio="4:5" type="button">4:5 피드</button>
+              <button class="chip" data-ratio="1:1" type="button">1:1 정사각</button>
+            </div>
+          </div>
+          <div class="control-row" style="margin-top:-4px;">
+            <span style="font-size:11.5px;color:var(--muted);font-weight:700;">배경 선택</span>
+            <div class="chip-group" id="modalBgChips">
+              <button class="chip active" data-bg="0" type="button">사진 1</button>
+              <button class="chip" data-bg="1" type="button">사진 2</button>
+              <button class="chip" data-bg="2" type="button">사진 3</button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="modalCanvas" width="1080" height="1350"></canvas>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="quick-flow">
+            <div class="quick-flow-title">
+              <span>10초 업로드 3단계 실행 (@wanjunsim)</span>
+              <span style="font-size:11px;color:var(--muted);">순서대로 클릭</span>
+            </div>
+            <button class="btn btn-primary btn-block" id="btnModalDownloadPng" type="button">
+              ① 포스터 PNG 저장 (4:5 · 1:1)
+            </button>
+            <div class="quick-step-row">
+              <a class="btn btn-insta" id="btnModalCopyAndOpen" href="https://www.instagram.com/wanjunsim/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">
+                ② 캡션 복사 + @wanjunsim 열기 ↗
+              </a>
+              <button class="btn btn-sm" id="btnModalCopyCaption" type="button" style="flex:0 0 auto;">
+                캡션만 복사
+              </button>
+            </div>
+            <button class="btn btn-green btn-block" id="btnMarkPublished" type="button">
+              ③ 홍보 완료(인스타 게시됨) 표시
+            </button>
+          </div>
+
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong style="font-size:13px;">@wanjunsim 피드 캡션 + 상인회 해시태그</strong>
+              <span style="font-size:11px;color:var(--muted);">계정 태그 자동 포함</span>
+            </div>
+            <div class="copy-box" id="modalCaptionBox" style="max-height:190px;"></div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="modalPostDate">게시일</label>
+              <input id="modalPostDate" type="date" class="input" />
+            </div>
+            <div class="form-group">
+              <label for="modalPostUrl">게시물 링크</label>
+              <input id="modalPostUrl" type="url" class="input" placeholder="https://www.instagram.com/wanjunsim/..." />
+            </div>
+            <div class="form-group full">
+              <label for="modalAdminMemo">상인회 메모 (보완 사유·운영 참고)</label>
+              <textarea id="modalAdminMemo" class="input" placeholder="예: 사진 3장 선명, 금요일 저녁 피크 전 @wanjunsim 피드 업로드"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button class="btn" id="btnSaveModalMeta" type="button" style="flex:1;">
+              기록 저장
+            </button>
+            <button class="btn btn-danger" id="btnMarkRejected" type="button">
+              반려/보완 요청
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "paragon_square_event_platform_v3";
+    const TARGET_IG_HANDLE = "@wanjunsim";
+    const TARGET_IG_URL = "https://www.instagram.com/wanjunsim/";
+
+    const CONCEPTS = [
+      {
+        id: "group",
+        tag: "콘셉트 ① · 단체 예약",
+        name: "단체 모임 환영 이벤트",
+        effect: "객단가 상승 및 사전 예약 확보",
+        benefit: "안주 플래터 무료 / 첫 잔 서비스",
+        difficulty: "낮음 (예약 확인만)",
+        defaultTitle: "단체 모임 환영! 웰컴 안주 무료",
+        defaultCondition: "6인 이상 사전 예약 시",
+        defaultBenefit1: "시그니처 메뉴 1개 무료 제공",
+        defaultBenefit2: "음료/주류 2잔 서비스"
+      },
+      {
+        id: "time",
+        tag: "콘셉트 ② · 비수기 활성화",
+        name: "시간대·2차 세트 프로모션",
+        effect: "저녁 2차·비수기 유휴 좌석 회전",
+        benefit: "특정 시간대 세트 할인",
+        difficulty: "낮음 (시간대 표시)",
+        defaultTitle: "별내역 저녁 2차 세트 20% 할인",
+        defaultCondition: "평일 19:30 ~ 22:00 방문 고객",
+        defaultBenefit1: "인기 세트 메뉴 20% 특별 할인",
+        defaultBenefit2: "사이드 메뉴 무료 업그레이드"
+      },
+      {
+        id: "review",
+        tag: "콘셉트 ③ · 신규/재방문",
+        name: "영수증·SNS 포토 리뷰 이벤트",
+        effect: "네이버·인스타 후기 자동 누적",
+        benefit: "즉시 사용 음료/할인 쿠폰",
+        difficulty: "보통 (리뷰 확인 후 증정)",
+        defaultTitle: "영수증·SNS 포토 리뷰 이벤트",
+        defaultCondition: "방문 후 포토 리뷰 작성 시",
+        defaultBenefit1: "에이드 또는 아메리카노 1잔 무료",
+        defaultBenefit2: "다음 방문 3,000원 할인권 증정"
+      }
+    ];
+
+    const STATUS_META = {
+      pending: { label: "승인 대기", cls: "st-pending" },
+      approved: { label: "승인 완료 · 홍보 준비", cls: "st-approved" },
+      published: { label: "인스타 홍보 중", cls: "st-published" },
+      rejected: { label: "반려/보완 요청", cls: "st-rejected" }
+    };
+
+    const THEMES = {
+      gold: {
+        bg1: "#0c1222", bg2: "#1f1910", accent: "#f59e0b", accentSoft: "#fde68a",
+        badgeBg: "rgba(245,158,11,0.22)", badgeText: "#fbbf24", cardBg: "rgba(11,17,32,0.84)", text: "#ffffff"
+      },
+      charcoal: {
+        bg1: "#111827", bg2: "#030712", accent: "#e5e7eb", accentSoft: "#cbd5e1",
+        badgeBg: "rgba(255,255,255,0.16)", badgeText: "#f8fafc", cardBg: "rgba(17,24,39,0.86)", text: "#ffffff"
+      },
+      vivid: {
+        bg1: "#1e1b4b", bg2: "#4c0519", accent: "#fb7185", accentSoft: "#fecdd3",
+        badgeBg: "rgba(251,113,133,0.24)", badgeText: "#fda4af", cardBg: "rgba(15,23,42,0.82)", text: "#ffffff"
+      },
+      navy: {
+        bg1: "#081226", bg2: "#0c2d48", accent: "#38bdf8", accentSoft: "#bae6fd",
+        badgeBg: "rgba(56,189,248,0.22)", badgeText: "#7dd3fc", cardBg: "rgba(7,19,38,0.84)", text: "#ffffff"
+      }
+    };
+
+    let state = {
+      records: [],
+      selectedConcept: "group",
+      previewTheme: "gold",
+      previewRatio: "4:5",
+      previewBg: 0,
+      captionChannel: "insta",
+      draftPhotos: [null, null, null],
+      adminFilter: "all",
+      adminView: "kanban",
+      activeModalId: null,
+      modalTheme: "gold",
+      modalRatio: "4:5",
+      modalBg: 0
+    };
+
+    // 텍스트 겹침 없는 그래픽/일러스트 기반 샘플 배경 SVG 생성
+    function makeSamplePhoto(kind, c1, c2, accent) {
+      let motif = "";
+      if (kind === "menu") {
+        motif = `
+          <circle cx="515" cy="120" r="150" fill="${accent}" fill-opacity="0.16"/>
+          <circle cx="170" cy="360" r="110" fill="#ffffff" fill-opacity="0.06"/>
+          <g transform="translate(360,185)" stroke="${accent}" stroke-opacity="0.55" stroke-width="5" fill="none">
+            <rect x="0" y="0" width="90" height="115" rx="14" fill="${accent}" fill-opacity="0.12"/>
+            <path d="M90 25 h22 a18 18 0 0 1 0 36 h-22"/>
+            <path d="M12 -18 q10 -18 22 0 m18 -12 q10 -18 22 0" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(150,150)" fill="${accent}" fill-opacity="0.14">
+            <circle cx="70" cy="70" r="56" stroke="${accent}" stroke-opacity="0.4" stroke-width="3"/>
+            <circle cx="70" cy="70" r="34" fill="#ffffff" fill-opacity="0.08"/>
+          </g>
+        `;
+      } else if (kind === "interior") {
+        motif = `
+          <circle cx="120" cy="100" r="130" fill="${accent}" fill-opacity="0.14"/>
+          <g stroke="${accent}" stroke-opacity="0.42" stroke-width="3" fill="none">
+            <line x1="180" y1="0" x2="180" y2="115"/>
+            <path d="M150 115 q30 -32 60 0 z" fill="${accent}" fill-opacity="0.22"/>
+            <line x1="340" y1="0" x2="340" y2="95"/>
+            <path d="M310 95 q30 -32 60 0 z" fill="${accent}" fill-opacity="0.22"/>
+            <line x1="500" y1="0" x2="500" y2="125"/>
+            <path d="M470 125 q30 -32 60 0 z" fill="${accent}" fill-opacity="0.22"/>
+          </g>
+          <g fill="#ffffff" fill-opacity="0.06" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2">
+            <rect x="70" y="250" width="210" height="120" rx="18"/>
+            <rect x="330" y="235" width="240" height="135" rx="18"/>
+          </g>
+        `;
+      } else {
+        motif = `
+          <circle cx="520" cy="95" r="145" fill="${accent}" fill-opacity="0.14"/>
+          <g fill="#ffffff" fill-opacity="0.06" stroke="${accent}" stroke-opacity="0.35" stroke-width="3">
+            <rect x="110" y="135" width="420" height="245" rx="16"/>
+            <rect x="265" y="245" width="110" height="135" rx="8" fill="${accent}" fill-opacity="0.16"/>
+            <rect x="145" y="175" width="90" height="110" rx="8"/>
+            <rect x="405" y="175" width="90" height="110" rx="8"/>
+            <path d="M85 135 L125 90 H515 L555 135 Z" fill="${accent}" fill-opacity="0.18"/>
+          </g>
+        `;
+      }
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="640" height="480" fill="url(#bg)"/>
+          <g opacity="0.22" stroke="#ffffff" stroke-width="1">
+            <line x1="0" y1="120" x2="640" y2="120"/>
+            <line x1="0" y1="240" x2="640" y2="240"/>
+            <line x1="0" y1="360" x2="640" y2="360"/>
+          </g>
+          ${motif}
+          <text x="26" y="34" fill="#ffffff" fill-opacity="0.18" font-family="sans-serif" font-size="13" font-weight="700" letter-spacing="2">PARAGON SQUARE SAMPLE</text>
+        </svg>
+      `.trim();
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
+    function createSampleRecords() {
+      const now = new Date().toISOString().slice(0, 10);
+      return [
+        {
+          id: "sample-c182",
+          storeName: "파라곤 브루하우스",
+          storeUnit: "C182",
+          storeCategory: "호프/수제맥주",
+          storePhone: "010-0000-0000",
+          storeGoal: "단체 예약",
+          conceptId: "group",
+          eventTitle: "단체 모임 환영! 웰컴 안주 무료",
+          eventCondition: "6인 이상 사전 예약 시",
+          benefit1: "시그니처 모둠 플래터 무료",
+          benefit2: "첫 주문 생맥주 2잔 서비스",
+          eventPeriod: "상시 진행 ~ 예산 소진 시",
+          eventInquiry: "010-0000-0000",
+          theme: "gold",
+          ratio: "4:5",
+          photos: [
+            makeSamplePhoto("menu", "#3b1d0c", "#92400e", "#fbbf24"),
+            makeSamplePhoto("interior", "#111827", "#334155", "#f59e0b"),
+            makeSamplePhoto("exterior", "#0f172a", "#1e3a8a", "#fde68a")
+          ],
+          status: "pending",
+          adminMemo: "",
+          postDate: "",
+          postUrl: "",
+          createdAt: now
+        },
+        {
+          id: "sample-b114",
+          storeName: "별내 화덕피자 라보",
+          storeUnit: "B114",
+          storeCategory: "이탈리안/화덕피자",
+          storePhone: "010-0000-0000",
+          storeGoal: "신규 유입",
+          conceptId: "review",
+          eventTitle: "영수증·SNS 포토 리뷰 이벤트",
+          eventCondition: "식사 후 네이버/인스타 포토 리뷰 작성 시",
+          benefit1: "하우스 에이드 1잔 무료",
+          benefit2: "다음 방문 3,000원 할인권",
+          eventPeriod: "이번 달 말일까지",
+          eventInquiry: "010-0000-0000",
+          theme: "navy",
+          ratio: "4:5",
+          photos: [
+            makeSamplePhoto("menu", "#0c2d48", "#0284c7", "#7dd3fc"),
+            makeSamplePhoto("interior", "#1e293b", "#334155", "#38bdf8"),
+            makeSamplePhoto("exterior", "#0f172a", "#0f766e", "#5eead4")
+          ],
+          status: "approved",
+          adminMemo: "사진 3장 확인 완료. @wanjunsim 공식 피드 바로올리기 준비.",
+          postDate: now,
+          postUrl: "",
+          createdAt: now
+        }
+      ];
+    }
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            state.records = parsed;
+            return;
+          }
+        }
+      } catch (e) {}
+      state.records = createSampleRecords();
+      saveData();
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
+      } catch (e) {
+        showToast("브라우저 저장 공간이 부족합니다. 사진 크기를 줄여 주세요.");
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildCaption(data, channel) {
+      const name = data.storeName || "OO매장";
+      const unit = data.storeUnit ? `(${data.storeUnit})` : "";
+      const title = data.eventTitle || "특별 고객 감사 이벤트";
+      const cond = data.eventCondition || "매장 방문 및 사전 예약 고객";
+      const b1 = data.benefit1 || "특별 혜택 제공";
+      const b2 = data.benefit2 ? `\n✅ 추가 혜택: ${data.benefit2}` : "";
+      const period = data.eventPeriod || "상시 진행";
+      const inquiry = data.eventInquiry || data.storePhone || "010-0000-0000";
+
+      if (channel === "naver") {
+        return `[별내역 파라곤스퀘어 공식 소식] ${name} ${unit}\n\n` +
+          `🎉 ${title}\n` +
+          `- 대상 조건: ${cond}\n` +
+          `- 혜택 1: ${b1}${data.benefit2 ? `\n- 혜택 2: ${data.benefit2}` : ""}\n` +
+          `- 행사 기간: ${period}\n` +
+          `- 위치: 별내역 파라곤스퀘어 ${data.storeUnit || ""}\n` +
+          `- 예약/문의: ${inquiry}`;
+      }
+      if (channel === "sms") {
+        return `[별내역 파라곤스퀘어] ${name}${unit} 이벤트 안내\n` +
+          `${title} (${cond})\n` +
+          `혜택: ${b1}${data.benefit2 ? ` + ${data.benefit2}` : ""}\n` +
+          `기간: ${period} / 문의: ${inquiry}`;
+      }
+      return `✨ 별내역 파라곤스퀘어 공식 추천 이벤트 ✨\n\n` +
+        `📍 ${name} ${unit}${data.storeCategory ? ` · ${data.storeCategory}` : ""}\n` +
+        `🎉 ${title}\n\n` +
+        `✅ 대상: ${cond}\n` +
+        `✅ 혜택 1: ${b1}${b2}\n` +
+        `🗓 기간: ${period}\n` +
+        `📞 예약·문의: ${inquiry}\n\n` +
+        `별내역 파라곤스퀘어 상인회 승인 이벤트 · ${TARGET_IG_HANDLE}\n` +
+        `지금 저장해 두고 방문해 보세요! 💛\n\n` +
+        `#별내역파라곤스퀘어 #파라곤스퀘어 #별내상인회 #별내역핫플 #별내맛집 #남양주별내 #별내이벤트 #별내모임`;
+    }
+
+    function getFormDraftData() {
+      return {
+        storeName: document.getElementById("storeName").value.trim() || "매장명을 입력하세요",
+        storeUnit: document.getElementById("storeUnit").value.trim() || "C182",
+        storeCategory: document.getElementById("storeCategory").value.trim() || "업종",
+        storePhone: document.getElementById("storePhone").value.trim() || "010-0000-0000",
+        storeGoal: document.getElementById("storeGoal").value,
+        conceptId: state.selectedConcept,
+        eventTitle: document.getElementById("eventTitle").value.trim() || "단체 모임 환영! 웰컴 안주 무료",
+        eventCondition: document.getElementById("eventCondition").value.trim() || "대상 조건 입력",
+        benefit1: document.getElementById("benefit1").value.trim() || "대표 혜택 1",
+        benefit2: document.getElementById("benefit2").value.trim(),
+        eventPeriod: document.getElementById("eventPeriod").value.trim() || "상시 진행",
+        eventInquiry: document.getElementById("eventInquiry").value.trim() || document.getElementById("storePhone").value.trim() || "010-0000-0000",
+        photos: state.draftPhotos
+      };
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) {
+      const words = String(text || "").split(/\s+/).filter(Boolean);
+      let line = "";
+      const lines = [];
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = words[i];
+          if (lines.length === maxLines - 1) {
+            const rest = words.slice(i).join(" ");
+            lines.push(rest);
+            break;
+          }
+        } else {
+          line = test;
+        }
+      }
+      if (lines.length < maxLines && line && lines[lines.length - 1] !== line) {
+        lines.push(line);
+      }
+      lines.slice(0, maxLines).forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lineHeight));
+      return y + Math.min(lines.length, maxLines) * lineHeight;
+    }
+
+    // 마지막 한 단어만 다음 줄로 떨어지지 않도록 균형 줄바꿈 + 자동 폰트 스케일링
+    function drawBalancedTitle(ctx, text, x, y, maxWidth, ratioKey) {
+      const clean = String(text || "").trim();
+      const words = clean.split(/\s+/).filter(Boolean);
+      const startSize = ratioKey === "1:1" ? 64 : 72;
+      const minSize = ratioKey === "1:1" ? 44 : 48;
+
+      let chosenSize = startSize;
+      let chosenLines = [clean];
+
+      for (let size = startSize; size >= minSize; size -= 2) {
+        ctx.font = `900 ${size}px sans-serif`;
+        if (ctx.measureText(clean).width <= maxWidth) {
+          chosenSize = size;
+          chosenLines = [clean];
+          break;
+        }
+        if (words.length >= 2) {
+          let bestDiff = Infinity;
+          let bestPair = null;
+          for (let i = 1; i < words.length; i++) {
+            const l1 = words.slice(0, i).join(" ");
+            const l2 = words.slice(i).join(" ");
+            const w1 = ctx.measureText(l1).width;
+            const w2 = ctx.measureText(l2).width;
+            if (w1 <= maxWidth && w2 <= maxWidth) {
+              // 1단어짜리 외톨이 줄 방지 페널티
+              const singleWordPenalty = (i === words.length - 1 || i === 1) && words.length >= 4 ? 140 : 0;
+              const diff = Math.abs(w1 - w2) + singleWordPenalty;
+              if (diff < bestDiff) {
+                bestDiff = diff;
+                bestPair = [l1, l2];
+              }
+            }
+          }
+          if (bestPair) {
+            chosenSize = size;
+            chosenLines = bestPair;
+            break;
+          }
+        }
+      }
+
+      if (chosenLines.length === 1 && ctx.measureText(clean).width > maxWidth) {
+        ctx.font = `900 ${minSize}px sans-serif`;
+        return wrapCanvasText(ctx, clean, x, y, maxWidth, Math.round(minSize * 1.24), 2);
+      }
+
+      ctx.font = `900 ${chosenSize}px sans-serif`;
+      const lh = Math.round(chosenSize * 1.24);
+      chosenLines.forEach((ln, idx) => ctx.fillText(ln, x, y + idx * lh));
+      return y + chosenLines.length * lh;
+    }
+
+    function drawPoster(canvas, data, themeKey, ratioKey, bgIndex) {
+      const theme = THEMES[themeKey] || THEMES.gold;
+      const W = 1080;
+      const H = ratioKey === "1:1" ? 1080 : 1350;
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const finish = (img) => {
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, theme.bg1);
+        grad.addColorStop(1, theme.bg2);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        if (img) {
+          const iwBase = img.naturalWidth || img.width || W;
+          const ihBase = img.naturalHeight || img.height || H;
+          const scale = Math.max(W / iwBase, H / ihBase);
+          const iw = iwBase * scale;
+          const ih = ihBase * scale;
+          ctx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
+          const overlay = ctx.createLinearGradient(0, 0, 0, H);
+          overlay.addColorStop(0, "rgba(7,12,24,0.52)");
+          overlay.addColorStop(0.45, "rgba(7,12,24,0.48)");
+          overlay.addColorStop(1, "rgba(7,12,24,0.92)");
+          ctx.fillStyle = overlay;
+          ctx.fillRect(0, 0, W, H);
+        } else {
+          ctx.fillStyle = "rgba(255,255,255,0.04)";
+          ctx.beginPath(); ctx.arc(W - 140, 180, 260, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // Outer frame
+        ctx.strokeStyle = theme.accent;
+        ctx.globalAlpha = 0.44;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, W - 72, H - 72);
+        ctx.globalAlpha = 1;
+
+        // Top badge
+        ctx.fillStyle = theme.badgeBg;
+        ctx.fillRect(72, 78, 430, 56);
+        ctx.fillStyle = theme.badgeText;
+        ctx.font = "800 24px sans-serif";
+        ctx.fillText("별내역 파라곤스퀘어 · 상인회 승인", 98, 114);
+
+        // Unit chip
+        const unitText = data.storeUnit || "매장";
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(W - 220, 78, 148, 56);
+        ctx.fillStyle = "#0b1120";
+        ctx.font = "900 26px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(unitText, W - 146, 115);
+        ctx.textAlign = "left";
+
+        // Store & Balanced Title
+        const topY = ratioKey === "1:1" ? 245 : 335;
+        ctx.fillStyle = theme.accentSoft;
+        ctx.font = "700 32px sans-serif";
+        ctx.fillText(`${data.storeName} · ${data.storeCategory || ""}`, 78, topY);
+
+        ctx.fillStyle = theme.text;
+        const afterTitle = drawBalancedTitle(
+          ctx,
+          data.eventTitle || "이벤트 행사명",
+          78,
+          topY + (ratioKey === "1:1" ? 78 : 88),
+          W - 156,
+          ratioKey
+        );
+
+        // Condition
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 30px sans-serif";
+        ctx.fillText(`대상 · ${data.eventCondition || "매장 방문 고객"}`, 78, afterTitle + 28);
+
+        // Benefit Card
+        const cardY = H - (ratioKey === "1:1" ? 415 : 475);
+        const cardH = ratioKey === "1:1" ? 236 : 276;
+        ctx.fillStyle = theme.cardBg;
+        ctx.fillRect(72, cardY, W - 144, cardH);
+        ctx.fillStyle = theme.accent;
+        ctx.fillRect(72, cardY, 10, cardH);
+
+        ctx.fillStyle = theme.badgeText;
+        ctx.font = "800 24px sans-serif";
+        ctx.fillText("EVENT BENEFIT", 112, cardY + 52);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 38px sans-serif";
+        wrapCanvasText(ctx, `1. ${data.benefit1 || "대표 혜택"}`, 112, cardY + 114, W - 220, 48, 2);
+
+        if (data.benefit2) {
+          ctx.fillStyle = "#e2e8f0";
+          ctx.font = "700 32px sans-serif";
+          wrapCanvasText(ctx, `2. ${data.benefit2}`, 112, cardY + 188, W - 220, 42, 2);
+        }
+
+        // Footer bar (no collision with sample graphics)
+        ctx.fillStyle = "rgba(7,12,24,0.68)";
+        ctx.fillRect(72, H - 142, W - 144, 68);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "600 25px sans-serif";
+        ctx.fillText(`기간: ${data.eventPeriod || "상시 진행"}`, 94, H - 99);
+        ctx.textAlign = "right";
+        ctx.fillStyle = theme.accentSoft;
+        ctx.font = "800 26px sans-serif";
+        ctx.fillText(`문의: ${data.eventInquiry || data.storePhone || "010-0000-0000"}`, W - 94, H - 99);
+        ctx.textAlign = "left";
+      };
+
+      const photos = Array.isArray(data.photos) ? data.photos : [];
+      const src = photos[bgIndex] || photos.find(Boolean) || null;
+      if (src) {
+        const img = new Image();
+        img.onload = () => finish(img);
+        img.onerror = () => finish(null);
+        img.src = src;
+      } else {
+        finish(null);
+      }
+    }
+
+    function downloadCanvasPng(canvas, filename) {
+      const a = document.createElement("a");
+      a.href = canvas.toDataURL("image/png");
+      a.download = filename;
+      a.click();
+      showToast("포스터 PNG 파일을 저장했습니다.");
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    function renderConcepts() {
+      const grid = document.getElementById("conceptGrid");
+      grid.innerHTML = CONCEPTS.map(c => `
+        <div class="concept-card ${state.selectedConcept === c.id ? "selected" : ""}" data-concept="${c.id}">
+          <span class="concept-tag">${c.tag}</span>
+          <h4>${c.name}</h4>
+          <ul class="concept-meta">
+            <li><strong>기대효과:</strong> ${c.effect}</li>
+            <li><strong>추천혜택:</strong> ${c.benefit}</li>
+            <li><strong>난이도:</strong> ${c.difficulty}</li>
+          </ul>
+        </div>
+      `).join("");
+
+      grid.querySelectorAll(".concept-card").forEach(el => {
+        el.addEventListener("click", () => {
+          const cid = el.dataset.concept;
+          state.selectedConcept = cid;
+          const found = CONCEPTS.find(x => x.id === cid);
+          if (found) {
+            document.getElementById("eventTitle").value = found.defaultTitle;
+            document.getElementById("eventCondition").value = found.defaultCondition;
+            document.getElementById("benefit1").value = found.defaultBenefit1;
+            document.getElementById("benefit2").value = found.defaultBenefit2;
+          }
+          renderConcepts();
+          updatePreview();
+        });
+      });
+    }
+
+    function renderPhotoSlots() {
+      document.querySelectorAll(".photo-slot").forEach(slot => {
+        const idx = Number(slot.dataset.slot);
+        const src = state.draftPhotos[idx];
+        const titles = ["1. 메뉴판·대표 상품", "2. 매장 내부·강점 공간", "3. 가게 정문·외관"];
+        if (src) {
+          slot.classList.add("has-img");
+          slot.innerHTML = `
+            <input type="file" accept="image/*" hidden />
+            <img src="${src}" alt="${titles[idx]}" />
+            <button class="photo-remove" type="button" title="사진 삭제">✕</button>
+            <div class="slot-overlay">${titles[idx]}</div>
+          `;
+          slot.querySelector(".photo-remove").addEventListener("click", (e) => {
+            e.stopPropagation();
+            state.draftPhotos[idx] = null;
+            renderPhotoSlots();
+            updatePreview();
+          });
+        } else {
+          slot.classList.remove("has-img");
+          slot.innerHTML = `
+            <input type="file" accept="image/*" hidden />
+            <div class="slot-label">${titles[idx]}</div>
+            <div class="slot-sub">사진 추가하기</div>
+          `;
+        }
+        const input = slot.querySelector("input[type=file]");
+        slot.onclick = (e) => {
+          if (e.target.classList.contains("photo-remove")) return;
+          input.click();
+        };
+        input.onchange = (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (file) handleImageFile(file, idx);
+        };
+        slot.ondragover = (e) => { e.preventDefault(); slot.classList.add("dragover"); };
+        slot.ondragleave = () => slot.classList.remove("dragover");
+        slot.ondrop = (e) => {
+          e.preventDefault();
+          slot.classList.remove("dragover");
+          const file = e.dataTransfer.files && e.dataTransfer.files[0];
+          if (file) handleImageFile(file, idx);
+        };
+      });
+    }
+
+    function handleImageFile(file, slotIdx) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 900;
+          const scale = Math.min(1, maxW / img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale);
+          c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          state.draftPhotos[slotIdx] = c.toDataURL("image/jpeg", 0.78);
+          state.previewBg = slotIdx;
+          syncChipGroup("#photoBgChips", "bg", String(slotIdx));
+          renderPhotoSlots();
+          updatePreview();
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function syncChipGroup(selector, key, val) {
+      document.querySelectorAll(`${selector} .chip`).forEach(ch => {
+        ch.classList.toggle("active", ch.dataset[key] === val);
+      });
+    }
+
+    function updatePreview() {
+      const data = getFormDraftData();
+      drawPoster(document.getElementById("previewCanvas"), data, state.previewTheme, state.previewRatio, state.previewBg);
+      document.getElementById("captionPreview").textContent = buildCaption(data, state.captionChannel);
+    }
+
+    function clearForm() {
+      document.getElementById("storeName").value = "";
+      document.getElementById("storeUnit").value = "";
+      document.getElementById("storeCategory").value = "";
+      document.getElementById("storePhone").value = "";
+      document.getElementById("storeGoal").value = "단체 예약";
+      document.getElementById("eventPeriod").value = "상시 진행 ~ 예산 소진 시";
+      document.getElementById("eventInquiry").value = "";
+      const c = CONCEPTS.find(x => x.id === state.selectedConcept) || CONCEPTS[0];
+      document.getElementById("eventTitle").value = c.defaultTitle;
+      document.getElementById("eventCondition").value = c.defaultCondition;
+      document.getElementById("benefit1").value = c.defaultBenefit1;
+      document.getElementById("benefit2").value = c.defaultBenefit2;
+      state.draftPhotos = [null, null, null];
+      renderPhotoSlots();
+      updatePreview();
+    }
+
+    function submitApplication() {
+      const storeName = document.getElementById("storeName").value.trim();
+      const storeUnit = document.getElementById("storeUnit").value.trim();
+      const eventTitle = document.getElementById("eventTitle").value.trim();
+      const benefit1 = document.getElementById("benefit1").value.trim();
+      if (!storeName || !storeUnit || !eventTitle || !benefit1) {
+        showToast("매장명, 호수, 행사명, 혜택 1은 필수 입력입니다.");
+        return;
+      }
+      const fallbackSet = [
+        makeSamplePhoto("menu", "#1e293b", "#0f172a", "#f59e0b"),
+        makeSamplePhoto("interior", "#111827", "#334155", "#38bdf8"),
+        makeSamplePhoto("exterior", "#0f172a", "#1e3a8a", "#fde68a")
+      ];
+      const record = {
+        id: "req-" + Date.now(),
+        storeName,
+        storeUnit,
+        storeCategory: document.getElementById("storeCategory").value.trim() || "일반 매장",
+        storePhone: document.getElementById("storePhone").value.trim() || "010-0000-0000",
+        storeGoal: document.getElementById("storeGoal").value,
+        conceptId: state.selectedConcept,
+        eventTitle,
+        eventCondition: document.getElementById("eventCondition").value.trim() || "방문 고객 대상",
+        benefit1,
+        benefit2: document.getElementById("benefit2").value.trim(),
+        eventPeriod: document.getElementById("eventPeriod").value.trim() || "상시 진행",
+        eventInquiry: document.getElementById("eventInquiry").value.trim() || document.getElementById("storePhone").value.trim() || "010-0000-0000",
+        theme: state.previewTheme,
+        ratio: state.previewRatio,
+        photos: [
+          state.draftPhotos[0] || fallbackSet[0],
+          state.draftPhotos[1] || fallbackSet[1],
+          state.draftPhotos[2] || fallbackSet[2]
+        ],
+        status: "pending",
+        adminMemo: "",
+        postDate: "",
+        postUrl: "",
+        createdAt: new Date().toISOString().slice(0, 10)
+      };
+      state.records.unshift(record);
+      saveData();
+      renderAdmin();
+      showToast("신청이 접수되어 상인회 승인 대기 목록에 반영되었습니다.");
+      switchTab("admin");
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      document.querySelectorAll(".tab-panel").forEach(panel => {
+        panel.classList.toggle("active", panel.id === `panel-${tab}`);
+      });
+      if (tab === "admin") renderAdmin();
+      if (tab === "apply") updatePreview();
+    }
+
+    function getFilteredRecords() {
+      const q = document.getElementById("adminSearch").value.trim().toLowerCase();
+      return state.records.filter(r => {
+        const matchStatus = state.adminFilter === "all" || r.status === state.adminFilter;
+        const hay = `${r.storeName} ${r.storeUnit} ${r.storeCategory} ${r.eventTitle}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchStatus && matchQ;
+      });
+    }
+
+    function renderAdmin() {
+      const counts = { pending: 0, approved: 0, published: 0, rejected: 0 };
+      state.records.forEach(r => { if (counts[r.status] !== undefined) counts[r.status]++; });
+      document.getElementById("kpiPending").textContent = counts.pending;
+      document.getElementById("kpiApproved").textContent = counts.approved;
+      document.getElementById("kpiPublished").textContent = counts.published;
+      document.getElementById("kpiRejected").textContent = counts.rejected;
+      document.getElementById("navPendingBadge").textContent = counts.pending;
+
+      document.querySelectorAll(".kpi-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.filter === state.adminFilter);
+      });
+
+      const list = getFilteredRecords();
+      const wrap = document.getElementById("adminBoardContainer");
+
+      if (state.adminView === "list") {
+        if (list.length === 0) {
+          wrap.innerHTML = `<div class="card empty-state">조건에 맞는 매장이 없습니다.</div>`;
+          return;
+        }
+        wrap.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>매장</th>
+                  <th>호수 / 업종</th>
+                  <th>이벤트명 · 혜택</th>
+                  <th>연락처</th>
+                  <th>상태</th>
+                  <th>작업</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${list.map(r => `
+                  <tr>
+                    <td><strong>${escapeHtml(r.storeName)}</strong><div class="store-meta">${escapeHtml(r.createdAt)}</div></td>
+                    <td>${escapeHtml(r.storeUnit)}<div class="store-meta">${escapeHtml(r.storeCategory)}</div></td>
+                    <td><strong>${escapeHtml(r.eventTitle)}</strong><div class="store-meta">${escapeHtml(r.benefit1)}</div></td>
+                    <td>${escapeHtml(r.storePhone)}</td>
+                    <td><span class="status-pill ${STATUS_META[r.status].cls}">${STATUS_META[r.status].label}</span></td>
+                    <td>
+                      <div class="store-actions">
+                        ${r.status === "pending"
+                          ? `<button class="btn btn-sm btn-primary" data-approve="${r.id}" type="button">승인하고 바로올리기</button>`
+                          : `<button class="btn btn-sm" data-open="${r.id}" type="button">@wanjunsim 패키지</button>`}
+                        <button class="btn btn-sm btn-danger" data-del="${r.id}" type="button">삭제</button>
+                      </div>
+                    </td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        const cols = ["pending", "approved", "published", "rejected"];
+        wrap.innerHTML = `
+          <div class="kanban-grid">
+            ${cols.map(status => {
+              const items = list.filter(r => r.status === status);
+              return `
+                <div class="kanban-col">
+                  <div class="col-header">
+                    <span class="status-pill ${STATUS_META[status].cls}">${STATUS_META[status].label}</span>
+                    <span style="color:var(--muted);">${items.length}</span>
+                  </div>
+                  ${items.length === 0 ? `<div class="empty-state">항목 없음</div>` : items.map(r => `
+                    <article class="store-card">
+                      <div class="store-card-head">
+                        <div>
+                          <h4 class="store-name">${escapeHtml(r.storeName)}</h4>
+                          <div class="store-meta">${escapeHtml(r.storeUnit)} · ${escapeHtml(r.storeCategory)} · ${escapeHtml(r.storePhone)}</div>
+                        </div>
+                      </div>
+                      <div class="thumb-strip">
+                        ${(r.photos || []).slice(0, 3).map(p => p ? `<img src="${p}" alt="매장 사진" />` : "").join("")}
+                      </div>
+                      <div class="store-benefit">
+                        <strong>${escapeHtml(r.eventTitle)}</strong><br/>
+                        <span style="color:var(--gold-2);font-size:11.5px;">${escapeHtml(r.benefit1)}</span>
+                      </div>
+                      ${r.adminMemo ? `<div class="store-meta">메모: ${escapeHtml(r.adminMemo)}</div>` : ""}
+                      ${r.postUrl ? `<div class="store-meta">게시 링크: <a href="${escapeHtml(r.postUrl)}" target="_blank" rel="noopener" style="color:var(--blue);">@wanjunsim 게시물 보기</a></div>` : ""}
+                      <div class="store-actions">
+                        ${r.status === "pending"
+                          ? `<button class="btn btn-sm btn-primary" data-approve="${r.id}" type="button" style="flex:1;">승인하고 바로올리기</button>`
+                          : `<button class="btn btn-sm" data-open="${r.id}" type="button" style="flex:1;">@wanjunsim 패키지 열기</button>`}
+                        <button class="btn btn-sm btn-danger" data-del="${r.id}" type="button">삭제</button>
+                      </div>
+                    </article>
+                  `).join("")}
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+
+      wrap.querySelectorAll("[data-approve]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const rec = state.records.find(x => x.id === btn.dataset.approve);
+          if (!rec) return;
+          rec.status = "approved";
+          if (!rec.postDate) rec.postDate = new Date().toISOString().slice(0, 10);
+          saveData();
+          renderAdmin();
+          openPromoModal(rec.id);
+          showToast(`${rec.storeName} 승인 완료! @wanjunsim 바로올리기 모달을 열었습니다.`);
+        });
+      });
+
+      wrap.querySelectorAll("[data-open]").forEach(btn => {
+        btn.addEventListener("click", () => openPromoModal(btn.dataset.open));
+      });
+
+      wrap.querySelectorAll("[data-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const rec = state.records.find(x => x.id === btn.dataset.del);
+          if (!rec) return;
+          if (!confirm(`'${rec.storeName}' 신청 건을 삭제할까요?`)) return;
+          state.records = state.records.filter(x => x.id !== btn.dataset.del);
+          saveData();
+          renderAdmin();
+          showToast("삭제했습니다.");
+        });
+      });
+    }
+
+    function openPromoModal(id) {
+      const rec = state.records.find(x => x.id === id);
+      if (!rec) return;
+      state.activeModalId = id;
+      state.modalTheme = rec.theme || "gold";
+      state.modalRatio = rec.ratio || "4:5";
+      state.modalBg = 0;
+
+      document.getElementById("promoModalTitle").textContent = `${rec.storeName} (${rec.storeUnit})`;
+      document.getElementById("promoModalSub").textContent = `${STATUS_META[rec.status].label} · ${rec.eventTitle} · 대상 계정 ${TARGET_IG_HANDLE}`;
+      document.getElementById("modalPostDate").value = rec.postDate || new Date().toISOString().slice(0, 10);
+      document.getElementById("modalPostUrl").value = rec.postUrl || "";
+      document.getElementById("modalAdminMemo").value = rec.adminMemo || "";
+      document.getElementById("modalCaptionBox").textContent = buildCaption(rec, "insta");
+
+      syncChipGroup("#modalThemeChips", "theme", state.modalTheme);
+      syncChipGroup("#modalRatioChips", "ratio", state.modalRatio);
+      syncChipGroup("#modalBgChips", "bg", String(state.modalBg));
+
+      drawPoster(document.getElementById("modalCanvas"), rec, state.modalTheme, state.modalRatio, state.modalBg);
+      document.getElementById("promoModal").classList.add("open");
+    }
+
+    function closePromoModal() {
+      document.getElementById("promoModal").classList.remove("open");
+      state.activeModalId = null;
+    }
+
+    function exportCsv() {
+      const headers = ["매장명", "호수", "업종", "연락처", "목표", "행사명", "대상조건", "혜택1", "혜택2", "기간", "상태", "홍보계정", "게시일", "게시링크", "메모"];
+      const rows = state.records.map(r => [
+        r.storeName, r.storeUnit, r.storeCategory, r.storePhone, r.storeGoal,
+        r.eventTitle, r.eventCondition, r.benefit1, r.benefit2, r.eventPeriod,
+        STATUS_META[r.status].label, TARGET_IG_HANDLE, r.postDate, r.postUrl, r.adminMemo
+      ].map(v => `"${String(v || "").replace(/"/g, '""')}"`).join(","));
+      const csv = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "paragon-square-events.csv";
+      a.click();
+      showToast("CSV 파일을 내려받았습니다.");
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById("btnNewStore").addEventListener("click", () => {
+        clearForm();
+        switchTab("apply");
+        showToast("새 매장 등록 양식을 준비했습니다.");
+      });
+
+      document.getElementById("btnResetSample").addEventListener("click", () => {
+        if (!confirm("저장된 목록을 예시 매장 2건으로 초기화할까요?")) return;
+        state.records = createSampleRecords();
+        saveData();
+        renderAdmin();
+        showToast("샘플 데이터 2건으로 초기화했습니다.");
+      });
+
+      ["storeName", "storeUnit", "storeCategory", "storePhone", "storeGoal", "eventTitle", "eventCondition", "benefit1", "benefit2", "eventPeriod", "eventInquiry"].forEach(id => {
+        document.getElementById(id).addEventListener("input", updatePreview);
+        document.getElementById(id).addEventListener("change", updatePreview);
+      });
+
+      document.querySelectorAll("#themeChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          state.previewTheme = ch.dataset.theme;
+          syncChipGroup("#themeChips", "theme", state.previewTheme);
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll("#ratioChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          state.previewRatio = ch.dataset.ratio;
+          syncChipGroup("#ratioChips", "ratio", state.previewRatio);
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll("#photoBgChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          state.previewBg = Number(ch.dataset.bg);
+          syncChipGroup("#photoBgChips", "bg", String(state.previewBg));
+          updatePreview();
+        });
+      });
+
+      document.querySelectorAll("#captionChannelChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          state.captionChannel = ch.dataset.channel;
+          syncChipGroup("#captionChannelChips", "channel", state.captionChannel);
+          updatePreview();
+        });
+      });
+
+      document.getElementById("btnCopyCaption").addEventListener("click", async () => {
+        const text = document.getElementById("captionPreview").textContent;
+        await copyTextSafe(text);
+        showToast("홍보 문구를 클립보드에 복사했습니다.");
+      });
+
+      document.getElementById("btnDownloadPreviewPng").addEventListener("click", () => {
+        const d = getFormDraftData();
+        downloadCanvasPng(document.getElementById("previewCanvas"), `${d.storeUnit}_${d.storeName}_${state.previewRatio.replace(":", "x")}.png`);
+      });
+
+      document.getElementById("btnSubmitApplication").addEventListener("click", submitApplication);
+
+      document.querySelectorAll(".kpi-card").forEach(card => {
+        card.addEventListener("click", () => {
+          state.adminFilter = state.adminFilter === card.dataset.filter ? "all" : card.dataset.filter;
+          renderAdmin();
+        });
+      });
+
+      document.getElementById("btnClearFilter").addEventListener("click", () => {
+        state.adminFilter = "all";
+        document.getElementById("adminSearch").value = "";
+        renderAdmin();
+      });
+
+      document.getElementById("adminSearch").addEventListener("input", renderAdmin);
+
+      document.querySelectorAll("#viewChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          state.adminView = ch.dataset.view;
+          syncChipGroup("#viewChips", "view", state.adminView);
+          renderAdmin();
+        });
+      });
+
+      document.getElementById("btnExportCsv").addEventListener("click", exportCsv);
+
+      // Modal events
+      document.getElementById("btnCloseModal").addEventListener("click", closePromoModal);
+      document.getElementById("promoModal").addEventListener("click", (e) => {
+        if (e.target.id === "promoModal") closePromoModal();
+      });
+
+      document.querySelectorAll("#modalThemeChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          const rec = state.records.find(x => x.id === state.activeModalId);
+          if (!rec) return;
+          state.modalTheme = ch.dataset.theme;
+          syncChipGroup("#modalThemeChips", "theme", state.modalTheme);
+          drawPoster(document.getElementById("modalCanvas"), rec, state.modalTheme, state.modalRatio, state.modalBg);
+        });
+      });
+
+      document.querySelectorAll("#modalRatioChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          const rec = state.records.find(x => x.id === state.activeModalId);
+          if (!rec) return;
+          state.modalRatio = ch.dataset.ratio;
+          syncChipGroup("#modalRatioChips", "ratio", state.modalRatio);
+          drawPoster(document.getElementById("modalCanvas"), rec, state.modalTheme, state.modalRatio, state.modalBg);
+        });
+      });
+
+      document.querySelectorAll("#modalBgChips .chip").forEach(ch => {
+        ch.addEventListener("click", () => {
+          const rec = state.records.find(x => x.id === state.activeModalId);
+          if (!rec) return;
+          state.modalBg = Number(ch.dataset.bg);
+          syncChipGroup("#modalBgChips", "bg", String(state.modalBg));
+          drawPoster(document.getElementById("modalCanvas"), rec, state.modalTheme, state.modalRatio, state.modalBg);
+        });
+      });
+
+      document.getElementById("btnModalDownloadPng").addEventListener("click", () => {
+        const rec = state.records.find(x => x.id === state.activeModalId);
+        if (!rec) return;
+        downloadCanvasPng(document.getElementById("modalCanvas"), `${rec.storeUnit}_${rec.storeName}_wanjunsim_${state.modalRatio.replace(":", "x")}.png`);
+      });
+
+      document.getElementById("btnModalCopyCaption").addEventListener("click", async () => {
+        const text = document.getElementById("modalCaptionBox").textContent;
+        await copyTextSafe(text);
+        showToast("@wanjunsim 캡션과 해시태그를 복사했습니다.");
+      });
+
+      document.getElementById("btnModalCopyAndOpen").addEventListener("click", () => {
+        const text = document.getElementById("modalCaptionBox").textContent;
+        copyTextSafe(text);
+        showToast("캡션을 복사하고 @wanjunsim 페이지를 새 탭으로 엽니다.");
+      });
+
+      const persistModalFields = (newStatus) => {
+        const rec = state.records.find(x => x.id === state.activeModalId);
+        if (!rec) return;
+        rec.postDate = document.getElementById("modalPostDate").value || new Date().toISOString().slice(0, 10);
+        rec.postUrl = document.getElementById("modalPostUrl").value.trim();
+        rec.adminMemo = document.getElementById("modalAdminMemo").value.trim();
+        rec.theme = state.modalTheme;
+        rec.ratio = state.modalRatio;
+        if (newStatus) rec.status = newStatus;
+        saveData();
+        renderAdmin();
+        document.getElementById("promoModalSub").textContent = `${STATUS_META[rec.status].label} · ${rec.eventTitle} · 대상 계정 ${TARGET_IG_HANDLE}`;
+      };
+
+      document.getElementById("btnSaveModalMeta").addEventListener("click", () => {
+        persistModalFields();
+        showToast("게시 정보와 메모를 저장했습니다.");
+      });
+
+      document.getElementById("btnMarkPublished").addEventListener("click", () => {
+        persistModalFields("published");
+        showToast("@wanjunsim 홍보 완료(인스타 게시됨)로 기록했습니다.");
+        closePromoModal();
+      });
+
+      document.getElementById("btnMarkRejected").addEventListener("click", () => {
+        persistModalFields("rejected");
+        showToast("상태를 '반려/보완 요청'으로 변경했습니다.");
+        closePromoModal();
+      });
+    }
+
+    loadData();
+    renderConcepts();
+    renderPhotoSlots();
+    clearForm();
+    renderAdmin();
+    bindEvents();
+  </script>
+</body>
+</html>
