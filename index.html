@@ -751,13 +751,13 @@
         <button class="tab-btn active" data-tab="apply" type="button">사장님 신청</button>
         <button class="tab-btn" data-tab="admin" type="button">
           상인회 승인 · 홍보 보드
-          <span class="badge-count" id="navPendingBadge">0</span>
+          <span class="badge-count" id="navPendingBadge" hidden>0</span>
         </button>
       </nav>
 
       <div class="header-actions">
         <button class="btn btn-sm" id="btnNewStore" type="button">+ 새 매장 등록</button>
-        <button class="btn btn-sm" id="btnResetSample" type="button">샘플 초기화</button>
+
       </div>
     </div>
   </header>
@@ -771,7 +771,7 @@
         <span>→</span>
         <span class="flow-pill"><strong>3. @wanjunsim 바로올리기</strong> (포스터·캡션 즉시 실행)</span>
       </div>
-      <div style="font-size:12px;color:var(--muted);">10초 업로드 모드 · 브라우저 자동 저장</div>
+      <div style="font-size:12px;color:var(--muted);">신청은 서버에 저장됩니다 · 관리자 로그인 후 목록 확인</div>
     </div>
 
     <!-- Tab 1: 사장님 신청 -->
@@ -867,6 +867,8 @@
               </div>
             </div>
             <div style="margin-top:14px;">
+              <p>상인회는 신청 접수 및 검토를 위해 연락처와 매장 사진을 수집·보관합니다.</p>
+              <label><input type="checkbox" id="privacyConsent" /> 연락처와 매장 사진의 위 목적 수집·보관에 동의합니다. (필수)</label>
               <button class="btn btn-primary btn-block" id="btnSubmitApplication" type="button">
                 신청 제출 (상인회 승인 대기)
               </button>
@@ -929,6 +931,8 @@
 
     <!-- Tab 2: 상인회 승인 · 홍보 보드 -->
     <section id="panel-admin" class="tab-panel">
+      <div id="adminLogin" class="card"><h2>관리자 로그인</h2><p>상인회 관리자 계정으로 로그인하세요.</p><form id="loginForm"><label for="adminEmail">이메일</label><input class="input" id="adminEmail" type="email" autocomplete="username" required><label for="adminPassword">비밀번호</label><input class="input" id="adminPassword" type="password" autocomplete="current-password" required><button class="btn btn-primary" type="submit">로그인</button></form><p id="loginError" role="alert"></p></div>
+      <div id="adminContent" hidden><div class="toolbar"><button class="btn" id="btnRefresh" type="button">신청 목록 새로고침</button><button class="btn" id="btnLogout" type="button">로그아웃</button></div><p id="adminError" role="alert"></p>
       <div class="kpi-grid">
         <div class="kpi-card kpi-wait" data-filter="pending">
           <div class="kpi-label">승인 대기</div>
@@ -967,6 +971,7 @@
       </div>
 
       <div id="adminBoardContainer"></div>
+      </div>
     </section>
   </main>
 
@@ -1072,7 +1077,12 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "paragon_square_event_platform_v3";
+    const SUPABASE_URL = "https://xabxirsexzdeuaieaguc.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_XUEkJP3rDcyxLhMzDdTt1w_V7VPOiRq";
+    let adminToken = null;
+    let sessionVersion = 0;
+    let refreshVersion = 0;
+    const busyRecords = new Set();
     const TARGET_IG_HANDLE = "@wanjunsim";
     const TARGET_IG_URL = "https://www.instagram.com/wanjunsim/";
 
@@ -1224,87 +1234,67 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
-    function createSampleRecords() {
-      const now = new Date().toISOString().slice(0, 10);
-      return [
-        {
-          id: "sample-c182",
-          storeName: "파라곤 브루하우스",
-          storeUnit: "C182",
-          storeCategory: "호프/수제맥주",
-          storePhone: "010-0000-0000",
-          storeGoal: "단체 예약",
-          conceptId: "group",
-          eventTitle: "단체 모임 환영! 웰컴 안주 무료",
-          eventCondition: "6인 이상 사전 예약 시",
-          benefit1: "시그니처 모둠 플래터 무료",
-          benefit2: "첫 주문 생맥주 2잔 서비스",
-          eventPeriod: "상시 진행 ~ 예산 소진 시",
-          eventInquiry: "010-0000-0000",
-          theme: "gold",
-          ratio: "4:5",
-          photos: [
-            makeSamplePhoto("menu", "#3b1d0c", "#92400e", "#fbbf24"),
-            makeSamplePhoto("interior", "#111827", "#334155", "#f59e0b"),
-            makeSamplePhoto("exterior", "#0f172a", "#1e3a8a", "#fde68a")
-          ],
-          status: "pending",
-          adminMemo: "",
-          postDate: "",
-          postUrl: "",
-          createdAt: now
-        },
-        {
-          id: "sample-b114",
-          storeName: "별내 화덕피자 라보",
-          storeUnit: "B114",
-          storeCategory: "이탈리안/화덕피자",
-          storePhone: "010-0000-0000",
-          storeGoal: "신규 유입",
-          conceptId: "review",
-          eventTitle: "영수증·SNS 포토 리뷰 이벤트",
-          eventCondition: "식사 후 네이버/인스타 포토 리뷰 작성 시",
-          benefit1: "하우스 에이드 1잔 무료",
-          benefit2: "다음 방문 3,000원 할인권",
-          eventPeriod: "이번 달 말일까지",
-          eventInquiry: "010-0000-0000",
-          theme: "navy",
-          ratio: "4:5",
-          photos: [
-            makeSamplePhoto("menu", "#0c2d48", "#0284c7", "#7dd3fc"),
-            makeSamplePhoto("interior", "#1e293b", "#334155", "#38bdf8"),
-            makeSamplePhoto("exterior", "#0f172a", "#0f766e", "#5eead4")
-          ],
-          status: "approved",
-          adminMemo: "사진 3장 확인 완료. @wanjunsim 공식 피드 바로올리기 준비.",
-          postDate: now,
-          postUrl: "",
-          createdAt: now
-        }
-      ];
+    function messageError(err) { return err && err.message ? err.message : "알 수 없는 오류"; }
+    async function api(path, options = {}, token = null) {
+      if (SUPABASE_ANON_KEY === "sb_publishable_XUEkJP3rDcyxLhMzDdTt1w_V7VPOiRq") throw new Error("Supabase 공개 키가 설정되지 않았습니다. 관리자에게 문의하세요.");
+      let response;
+      try { response = await fetch(SUPABASE_URL + path, { ...options, headers: { apikey: SUPABASE_ANON_KEY, ...(token ? {Authorization: "Bearer " + token} : {}), "Content-Type": "application/json", ...(options.headers || {}) } }); }
+      catch (e) { throw new Error("서버 연결에 실패했습니다. 네트워크를 확인하세요. 처리 여부는 관리자에게 확인하세요."); }
+      const text = await response.text(); let result = null;
+      try { result = text ? JSON.parse(text) : null; } catch (_) {}
+      if (!response.ok) throw new Error("서버 오류 (" + response.status + "): " + (result?.message || result?.error_description || result?.error || "요청을 처리하지 못했습니다."));
+      return result;
     }
-
-    function loadData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            state.records = parsed;
-            return;
-          }
-        }
-      } catch (e) {}
-      state.records = createSampleRecords();
-      saveData();
+    function setAuthUI() {
+      const logged = !!adminToken;
+      document.getElementById("adminLogin").hidden = logged;
+      document.getElementById("adminContent").hidden = !logged;
+      document.getElementById("navPendingBadge").hidden = !logged;
     }
-
-    function saveData() {
+    function clearAdmin() {
+      ++sessionVersion; ++refreshVersion; adminToken = null; state.records = []; busyRecords.clear();
+      closePromoModal(); document.getElementById("adminBoardContainer").innerHTML = "";
+      document.getElementById("navPendingBadge").textContent = "0";
+      document.getElementById("adminPassword").value = ""; setAuthUI();
+    }
+    async function refreshRecords() {
+      if (!adminToken) return false;
+      const version = ++refreshVersion, session = sessionVersion, token = adminToken;
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.records));
-      } catch (e) {
-        showToast("브라우저 저장 공간이 부족합니다. 사진 크기를 줄여 주세요.");
+        const rows = await api("/rest/v1/applications?select=id,data,created_at&order=created_at.desc", {}, token);
+        if (session !== sessionVersion || version !== refreshVersion) return false;
+        if (!Array.isArray(rows)) throw new Error("목록 응답 형식이 올바르지 않습니다.");
+        state.records = rows.map(validRecord).filter(Boolean);
+        const skipped = rows.length - state.records.length;
+        document.getElementById("adminError").textContent = skipped ? "형식 또는 상태가 올바르지 않은 신청 " + skipped + "건은 표시하지 않았습니다. 데이터베이스에서 확인해 주세요." : "";
+        renderAdmin(); return true;
+      } catch(e) {
+        if (session === sessionVersion && version === refreshVersion) document.getElementById("adminError").textContent = "목록을 불러오지 못했습니다: " + messageError(e);
+        return false;
       }
+    }
+    async function changeRecord(id, updated, remove = false) {
+      if (!adminToken || busyRecords.has(id)) return false;
+      const old = state.records.find(r => r.id === id); if (!old) return false;
+      const token = adminToken, session = sessionVersion;
+      busyRecords.add(id);
+      try {
+        // Compare only mutable administrative fields: image data URLs must not go into the request URL.
+        const params = new URLSearchParams({id: "eq." + id, select: "id,data"});
+        for (const field of ["status", "postDate", "postUrl", "adminMemo", "theme", "ratio"]) {
+          const value = old[field];
+          params.set("data->>" + field, value == null ? "is.null" : "eq." + String(value));
+        }
+        const rows = await api("/rest/v1/applications?" + params, {method: remove ? "DELETE" : "PATCH", headers: {Prefer: "return=representation"}, ...(remove ? {} : {body: JSON.stringify({data: updated})})}, token);
+        if (session !== sessionVersion) return false;
+        if (!Array.isArray(rows) || rows.length !== 1) throw new Error("다른 관리자가 변경했거나 권한이 없습니다. 목록을 새로고침하고 다시 시도하세요.");
+        ++refreshVersion;
+        const returned = remove ? null : validRecord(rows[0]);
+        if (!remove && !returned) throw new Error("저장 응답 레코드 형식이 올바르지 않습니다. 목록을 새로고침해 확인하세요.");
+        state.records = remove ? state.records.filter(r => r.id !== id) : state.records.map(r => r.id === id ? returned : r);
+        renderAdmin(); return true;
+      } catch(e) { if (session === sessionVersion) { document.getElementById("adminError").textContent = "저장 실패: " + messageError(e); alert("저장 실패: " + messageError(e)); } return false; }
+      finally { busyRecords.delete(id); }
     }
 
     function showToast(msg) {
@@ -1315,12 +1305,26 @@
       showToast._t = setTimeout(() => el.classList.remove("show"), 2500);
     }
 
+    // Only raster data URLs with strict base64 syntax are ever loaded as photos.
+    function safePhotoUrl(value) {
+      return typeof value === "string" && /^data:image\/(?:jpeg|png|webp);base64,(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(value) && value.length > value.indexOf(",") + 1 ? value : "";
+    }
+    const RECORD_TEXT_FIELDS = ["storeName", "storeUnit", "storeCategory", "storePhone", "storeGoal", "conceptId", "eventTitle", "eventCondition", "benefit1", "benefit2", "eventPeriod", "eventInquiry", "theme", "ratio", "adminMemo", "postDate", "postUrl", "createdAt"];
+    function validRecord(row) {
+      if (!row || typeof row !== "object" || typeof row.id !== "string" || !row.id || /[\u0000-\u001f\u007f]/.test(row.id) || !row.data || typeof row.data !== "object" || Array.isArray(row.data)) return null;
+      const data = row.data;
+      if (typeof data.status !== "string" || !Object.hasOwn(STATUS_META, data.status)) return null;
+      if (RECORD_TEXT_FIELDS.some(k => data[k] != null && typeof data[k] !== "string")) return null;
+      return {...data, id: row.id};
+    }
+    function safeUrl(value) { try { const u = new URL(value); return ["http:", "https:"].includes(u.protocol) ? u.href : "#"; } catch (_) { return "#"; } }
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
 
     function buildCaption(data, channel) {
@@ -1458,7 +1462,7 @@
     }
 
     function drawPoster(canvas, data, themeKey, ratioKey, bgIndex) {
-      const theme = THEMES[themeKey] || THEMES.gold;
+      const theme = Object.hasOwn(THEMES, themeKey) ? THEMES[themeKey] : THEMES.gold;
       const W = 1080;
       const H = ratioKey === "1:1" ? 1080 : 1350;
       canvas.width = W;
@@ -1571,7 +1575,7 @@
       };
 
       const photos = Array.isArray(data.photos) ? data.photos : [];
-      const src = photos[bgIndex] || photos.find(Boolean) || null;
+      const src = safePhotoUrl(photos[bgIndex]) || photos.map(safePhotoUrl).find(Boolean) || null;
       if (src) {
         const img = new Image();
         img.onload = () => finish(img);
@@ -1610,7 +1614,7 @@
     function renderConcepts() {
       const grid = document.getElementById("conceptGrid");
       grid.innerHTML = CONCEPTS.map(c => `
-        <div class="concept-card ${state.selectedConcept === c.id ? "selected" : ""}" data-concept="${c.id}">
+        <div class="concept-card ${state.selectedConcept === c.id ? "selected" : ""}" data-concept="${escapeHtml(c.id)}">
           <span class="concept-tag">${c.tag}</span>
           <h4>${c.name}</h4>
           <ul class="concept-meta">
@@ -1647,7 +1651,7 @@
           slot.classList.add("has-img");
           slot.innerHTML = `
             <input type="file" accept="image/*" hidden />
-            <img src="${src}" alt="${titles[idx]}" />
+            <img src="${escapeHtml(safePhotoUrl(src))}" alt="${escapeHtml(titles[idx])}" />
             <button class="photo-remove" type="button" title="사진 삭제">✕</button>
             <div class="slot-overlay">${titles[idx]}</div>
           `;
@@ -1733,11 +1737,12 @@
       document.getElementById("benefit1").value = c.defaultBenefit1;
       document.getElementById("benefit2").value = c.defaultBenefit2;
       state.draftPhotos = [null, null, null];
+      document.getElementById("privacyConsent").checked = false;
       renderPhotoSlots();
       updatePreview();
     }
 
-    function submitApplication() {
+    async function submitApplication() {
       const storeName = document.getElementById("storeName").value.trim();
       const storeUnit = document.getElementById("storeUnit").value.trim();
       const eventTitle = document.getElementById("eventTitle").value.trim();
@@ -1746,13 +1751,14 @@
         showToast("매장명, 호수, 행사명, 혜택 1은 필수 입력입니다.");
         return;
       }
-      const fallbackSet = [
-        makeSamplePhoto("menu", "#1e293b", "#0f172a", "#f59e0b"),
-        makeSamplePhoto("interior", "#111827", "#334155", "#38bdf8"),
-        makeSamplePhoto("exterior", "#0f172a", "#1e3a8a", "#fde68a")
-      ];
+      if (state.draftPhotos.length !== 3 || !state.draftPhotos.every(safePhotoUrl)) {
+        showToast("매장 사진 3장을 모두 등록해 주세요."); return;
+      }
+      if (!document.getElementById("privacyConsent").checked) {
+        showToast("연락처·사진 수집 및 보관 동의가 필요합니다."); return;
+      }
       const record = {
-        id: "req-" + Date.now(),
+        id: "req-" + crypto.randomUUID(),
         storeName,
         storeUnit,
         storeCategory: document.getElementById("storeCategory").value.trim() || "일반 매장",
@@ -1767,22 +1773,21 @@
         eventInquiry: document.getElementById("eventInquiry").value.trim() || document.getElementById("storePhone").value.trim() || "010-0000-0000",
         theme: state.previewTheme,
         ratio: state.previewRatio,
-        photos: [
-          state.draftPhotos[0] || fallbackSet[0],
-          state.draftPhotos[1] || fallbackSet[1],
-          state.draftPhotos[2] || fallbackSet[2]
-        ],
+        photos: [...state.draftPhotos],
+        privacyConsent: true,
         status: "pending",
         adminMemo: "",
         postDate: "",
         postUrl: "",
         createdAt: new Date().toISOString().slice(0, 10)
       };
-      state.records.unshift(record);
-      saveData();
-      renderAdmin();
-      showToast("신청이 접수되어 상인회 승인 대기 목록에 반영되었습니다.");
-      switchTab("admin");
+      const button = document.getElementById("btnSubmitApplication");
+      if (button.disabled) return; button.disabled = true;
+      try {
+        await api("/rest/v1/applications", {method: "POST", headers: {Prefer: "return=minimal"}, body: JSON.stringify({id: record.id, data: record})});
+        showToast("신청이 서버에 접수되었습니다."); clearForm();
+      } catch (e) { alert("신청을 완료하지 못했습니다: " + messageError(e) + "\n입력 내용은 유지됩니다."); }
+      finally { button.disabled = false; }
     }
 
     function switchTab(tab) {
@@ -1792,7 +1797,7 @@
       document.querySelectorAll(".tab-panel").forEach(panel => {
         panel.classList.toggle("active", panel.id === `panel-${tab}`);
       });
-      if (tab === "admin") renderAdmin();
+      if (tab === "admin") { setAuthUI(); if (adminToken) refreshRecords(); }
       if (tab === "apply") updatePreview();
     }
 
@@ -1807,6 +1812,7 @@
     }
 
     function renderAdmin() {
+      if (!adminToken) return;
       const counts = { pending: 0, approved: 0, published: 0, rejected: 0 };
       state.records.forEach(r => { if (counts[r.status] !== undefined) counts[r.status]++; });
       document.getElementById("kpiPending").textContent = counts.pending;
@@ -1851,9 +1857,9 @@
                     <td>
                       <div class="store-actions">
                         ${r.status === "pending"
-                          ? `<button class="btn btn-sm btn-primary" data-approve="${r.id}" type="button">승인하고 바로올리기</button>`
-                          : `<button class="btn btn-sm" data-open="${r.id}" type="button">@wanjunsim 패키지</button>`}
-                        <button class="btn btn-sm btn-danger" data-del="${r.id}" type="button">삭제</button>
+                          ? `<button class="btn btn-sm btn-primary" data-approve="${escapeHtml(r.id)}" type="button">승인하고 바로올리기</button>`
+                          : `<button class="btn btn-sm" data-open="${escapeHtml(r.id)}" type="button">@wanjunsim 패키지</button>`}
+                        <button class="btn btn-sm btn-danger" data-del="${escapeHtml(r.id)}" type="button">삭제</button>
                       </div>
                     </td>
                   </tr>
@@ -1883,19 +1889,19 @@
                         </div>
                       </div>
                       <div class="thumb-strip">
-                        ${(r.photos || []).slice(0, 3).map(p => p ? `<img src="${p}" alt="매장 사진" />` : "").join("")}
+                        ${(Array.isArray(r.photos) ? r.photos : []).slice(0, 3).map(safePhotoUrl).map(p => p ? `<img src="${escapeHtml(p)}" alt="매장 사진" />` : "").join("")}
                       </div>
                       <div class="store-benefit">
                         <strong>${escapeHtml(r.eventTitle)}</strong><br/>
                         <span style="color:var(--gold-2);font-size:11.5px;">${escapeHtml(r.benefit1)}</span>
                       </div>
                       ${r.adminMemo ? `<div class="store-meta">메모: ${escapeHtml(r.adminMemo)}</div>` : ""}
-                      ${r.postUrl ? `<div class="store-meta">게시 링크: <a href="${escapeHtml(r.postUrl)}" target="_blank" rel="noopener" style="color:var(--blue);">@wanjunsim 게시물 보기</a></div>` : ""}
+                      ${r.postUrl ? `<div class="store-meta">게시 링크: <a href="${escapeHtml(safeUrl(r.postUrl))}" target="_blank" rel="noopener" style="color:var(--blue);">@wanjunsim 게시물 보기</a></div>` : ""}
                       <div class="store-actions">
                         ${r.status === "pending"
-                          ? `<button class="btn btn-sm btn-primary" data-approve="${r.id}" type="button" style="flex:1;">승인하고 바로올리기</button>`
-                          : `<button class="btn btn-sm" data-open="${r.id}" type="button" style="flex:1;">@wanjunsim 패키지 열기</button>`}
-                        <button class="btn btn-sm btn-danger" data-del="${r.id}" type="button">삭제</button>
+                          ? `<button class="btn btn-sm btn-primary" data-approve="${escapeHtml(r.id)}" type="button" style="flex:1;">승인하고 바로올리기</button>`
+                          : `<button class="btn btn-sm" data-open="${escapeHtml(r.id)}" type="button" style="flex:1;">@wanjunsim 패키지 열기</button>`}
+                        <button class="btn btn-sm btn-danger" data-del="${escapeHtml(r.id)}" type="button">삭제</button>
                       </div>
                     </article>
                   `).join("")}
@@ -1906,42 +1912,26 @@
         `;
       }
 
-      wrap.querySelectorAll("[data-approve]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const rec = state.records.find(x => x.id === btn.dataset.approve);
-          if (!rec) return;
-          rec.status = "approved";
-          if (!rec.postDate) rec.postDate = new Date().toISOString().slice(0, 10);
-          saveData();
-          renderAdmin();
-          openPromoModal(rec.id);
-          showToast(`${rec.storeName} 승인 완료! @wanjunsim 바로올리기 모달을 열었습니다.`);
-        });
-      });
-
-      wrap.querySelectorAll("[data-open]").forEach(btn => {
-        btn.addEventListener("click", () => openPromoModal(btn.dataset.open));
-      });
-
-      wrap.querySelectorAll("[data-del]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const rec = state.records.find(x => x.id === btn.dataset.del);
-          if (!rec) return;
-          if (!confirm(`'${rec.storeName}' 신청 건을 삭제할까요?`)) return;
-          state.records = state.records.filter(x => x.id !== btn.dataset.del);
-          saveData();
-          renderAdmin();
-          showToast("삭제했습니다.");
-        });
-      });
+      wrap.querySelectorAll("[data-approve]").forEach(btn => btn.addEventListener("click", async () => {
+        const rec = state.records.find(x => x.id === btn.dataset.approve); if (!rec) return;
+        btn.disabled = true;
+        const updated = {...rec, status: "approved", postDate: rec.postDate || new Date().toISOString().slice(0,10)};
+        if (await changeRecord(rec.id, updated)) { openPromoModal(rec.id); showToast("승인 내용을 서버에 저장했습니다."); }
+        else btn.disabled = false;
+      }));
+      wrap.querySelectorAll("[data-open]").forEach(btn => btn.addEventListener("click", () => openPromoModal(btn.dataset.open)));
+      wrap.querySelectorAll("[data-del]").forEach(btn => btn.addEventListener("click", async () => {
+        const rec = state.records.find(x => x.id === btn.dataset.del); if (!rec || !confirm("'" + rec.storeName + "' 신청 건을 삭제할까요?")) return;
+        btn.disabled = true; if (await changeRecord(rec.id, null, true)) showToast("삭제했습니다."); else btn.disabled = false;
+      }));
     }
 
     function openPromoModal(id) {
       const rec = state.records.find(x => x.id === id);
       if (!rec) return;
       state.activeModalId = id;
-      state.modalTheme = rec.theme || "gold";
-      state.modalRatio = rec.ratio || "4:5";
+      state.modalTheme = Object.hasOwn(THEMES, rec.theme) ? rec.theme : "gold";
+      state.modalRatio = ["4:5", "1:1"].includes(rec.ratio) ? rec.ratio : "4:5";
       state.modalBg = 0;
 
       document.getElementById("promoModalTitle").textContent = `${rec.storeName} (${rec.storeUnit})`;
@@ -1991,13 +1981,19 @@
         showToast("새 매장 등록 양식을 준비했습니다.");
       });
 
-      document.getElementById("btnResetSample").addEventListener("click", () => {
-        if (!confirm("저장된 목록을 예시 매장 2건으로 초기화할까요?")) return;
-        state.records = createSampleRecords();
-        saveData();
-        renderAdmin();
-        showToast("샘플 데이터 2건으로 초기화했습니다.");
+      document.getElementById("loginForm").addEventListener("submit", async e => {
+        e.preventDefault(); const form=e.currentTarget, button=form.querySelector("button"), error=document.getElementById("loginError");
+        button.disabled=true; error.textContent=""; const attempt=++sessionVersion;
+        try {
+          const auth=await api("/auth/v1/token?grant_type=password", {method:"POST", body:JSON.stringify({email:document.getElementById("adminEmail").value.trim(), password:document.getElementById("adminPassword").value})});
+          if (!auth?.access_token) throw new Error("로그인 응답에 인증 정보가 없습니다.");
+          if (attempt !== sessionVersion) return;
+          adminToken=auth.access_token; document.getElementById("adminPassword").value=""; setAuthUI(); await refreshRecords();
+        } catch(err) { if(attempt===sessionVersion) error.textContent="로그인 실패: " + messageError(err); }
+        finally { button.disabled=false; }
       });
+      document.getElementById("btnRefresh").addEventListener("click", refreshRecords);
+      document.getElementById("btnLogout").addEventListener("click", async () => { const token=adminToken; clearAdmin(); if(token) { try { await api("/auth/v1/logout", {method:"POST"}, token); } catch(e) { document.getElementById("loginError").textContent="서버 로그아웃 확인 실패: " + messageError(e); } } });
 
       ["storeName", "storeUnit", "storeCategory", "storePhone", "storeGoal", "eventTitle", "eventCondition", "benefit1", "benefit2", "eventPeriod", "eventInquiry"].forEach(id => {
         document.getElementById(id).addEventListener("input", updatePreview);
@@ -2122,45 +2118,25 @@
         showToast("@wanjunsim 캡션과 해시태그를 복사했습니다.");
       });
 
-      document.getElementById("btnModalCopyAndOpen").addEventListener("click", () => {
-        const text = document.getElementById("modalCaptionBox").textContent;
-        copyTextSafe(text);
-        showToast("캡션을 복사하고 @wanjunsim 페이지를 새 탭으로 엽니다.");
+      document.getElementById("btnModalCopyAndOpen").addEventListener("click", async () => {
+        const popup = window.open(TARGET_IG_URL, "_blank", "noopener,noreferrer");
+        try { await copyTextSafe(document.getElementById("modalCaptionBox").textContent); showToast("캡션을 복사했습니다. 인스타그램 페이지를 확인하세요."); }
+        catch (e) { alert("복사에 실패했습니다. 캡션을 직접 복사해 주세요."); }
       });
 
-      const persistModalFields = (newStatus) => {
-        const rec = state.records.find(x => x.id === state.activeModalId);
-        if (!rec) return;
-        rec.postDate = document.getElementById("modalPostDate").value || new Date().toISOString().slice(0, 10);
-        rec.postUrl = document.getElementById("modalPostUrl").value.trim();
-        rec.adminMemo = document.getElementById("modalAdminMemo").value.trim();
-        rec.theme = state.modalTheme;
-        rec.ratio = state.modalRatio;
-        if (newStatus) rec.status = newStatus;
-        saveData();
-        renderAdmin();
-        document.getElementById("promoModalSub").textContent = `${STATUS_META[rec.status].label} · ${rec.eventTitle} · 대상 계정 ${TARGET_IG_HANDLE}`;
+      const persistModalFields = async (newStatus) => {
+        const rec = state.records.find(x => x.id === state.activeModalId); if (!rec) return false;
+        const updated = {...rec, postDate: document.getElementById("modalPostDate").value || new Date().toISOString().slice(0,10), postUrl: document.getElementById("modalPostUrl").value.trim(), adminMemo: document.getElementById("modalAdminMemo").value.trim(), theme: state.modalTheme, ratio: state.modalRatio, status: newStatus || rec.status};
+        const ok = await changeRecord(rec.id, updated);
+        if(ok && state.activeModalId === rec.id) document.getElementById("promoModalSub").textContent = STATUS_META[updated.status].label + " · " + updated.eventTitle + " · 대상 계정 " + TARGET_IG_HANDLE;
+        return ok;
       };
-
-      document.getElementById("btnSaveModalMeta").addEventListener("click", () => {
-        persistModalFields();
-        showToast("게시 정보와 메모를 저장했습니다.");
-      });
-
-      document.getElementById("btnMarkPublished").addEventListener("click", () => {
-        persistModalFields("published");
-        showToast("@wanjunsim 홍보 완료(인스타 게시됨)로 기록했습니다.");
-        closePromoModal();
-      });
-
-      document.getElementById("btnMarkRejected").addEventListener("click", () => {
-        persistModalFields("rejected");
-        showToast("상태를 '반려/보완 요청'으로 변경했습니다.");
-        closePromoModal();
+      [["btnSaveModalMeta", null, "게시 정보와 메모를 저장했습니다."], ["btnMarkPublished", "published", "홍보 완료 상태를 저장했습니다."], ["btnMarkRejected", "rejected", "반려 상태를 저장했습니다."]].forEach(([id, status, msg]) => {
+        document.getElementById(id).addEventListener("click", async e => { const buttons = ["btnSaveModalMeta", "btnMarkPublished", "btnMarkRejected"].map(x => document.getElementById(x)); if(buttons.some(x => x.disabled)) return; buttons.forEach(x => x.disabled=true); try { if(await persistModalFields(status)) { showToast(msg); if(status) closePromoModal(); } } finally { buttons.forEach(x => x.disabled=false); } });
       });
     }
 
-    loadData();
+    setAuthUI();
     renderConcepts();
     renderPhotoSlots();
     clearForm();
