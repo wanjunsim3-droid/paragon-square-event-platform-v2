@@ -803,14 +803,14 @@
                 <input id="storePhone" class="input" placeholder="예: 010-0000-0000" />
               </div>
               <div class="form-group">
-                <label for="storeInstagram">매장 인스타그램 계정</label>
+                <label for="storeInstagram">매장 인스타그램 계정 (선택)</label>
                 <input id="storeInstagram" class="input" placeholder="예: @my_store" autocomplete="off" maxlength="31" />
               </div>
               <div class="form-group">
-                <label for="storeNaverPlace">매장 네이버 플레이스 주소</label>
+                <label for="storeNaverPlace">매장 네이버 플레이스 주소 (선택)</label>
                 <input id="storeNaverPlace" class="input" type="url" placeholder="예: https://naver.me/..." />
               </div>
-              <div class="form-group full"><small style="color:var(--muted);">이용하는 채널을 하나 이상 입력해 주세요. 승인 후 포스터와 문구를 복사해 해당 매장의 인스타그램 또는 네이버 스마트플레이스에 직접 게시합니다. 자동 게시되지 않습니다.</small></div>
+              <div class="form-group full"><small style="color:var(--muted);">인스타그램 계정과 네이버 플레이스 주소는 선택 입력입니다. 입력하지 않아도 신청할 수 있습니다. 홍보물은 직접 게시하며 자동 게시되지 않습니다.</small></div>
               <div class="form-group full">
                 <label for="storeGoal">이벤트 목표</label>
                 <select id="storeGoal" class="input">
@@ -1890,7 +1890,6 @@
       }
       const igInput = document.getElementById("storeInstagram").value.trim();
       const placeInput = document.getElementById("storeNaverPlace").value.trim();
-      if (!igInput && !placeInput) { showToast("매장 인스타그램 계정 또는 네이버 플레이스 주소를 입력해 주세요."); return; }
       if (igInput && !instagramHandle(igInput)) { showToast("인스타그램 계정명을 확인해 주세요. 예: @my_store"); return; }
       if (placeInput && !naverPlaceUrl(placeInput)) { showToast("네이버 플레이스의 https 주소를 입력해 주세요."); return; }
       if (state.draftPhotos.length !== 3 || !state.draftPhotos.every(safePhotoUrl)) {
