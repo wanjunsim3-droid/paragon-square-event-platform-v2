@@ -848,7 +848,8 @@
           </div>
 
           <div class="card">
-            <h2 class="card-title"><span><span class="step-num">3</span>이벤트 콘셉트 3종 비교 · 선택</span></h2>
+            <h2 class="card-title"><span><span class="step-num">3</span>이벤트 콘셉트 6종 비교 · 선택</span></h2>
+            <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">④~⑥은 사진 대신 일러스트로 포스터를 만듭니다. PNG는 정지 이미지입니다. 매장 확인용 사진 3장은 접수에 필요합니다.</p>
             <div class="concept-grid" id="conceptGrid"></div>
           </div>
 
@@ -1139,6 +1140,21 @@
         defaultCondition: "방문 후 포토 리뷰 작성 시",
         defaultBenefit1: "에이드 또는 아메리카노 1잔 무료",
         defaultBenefit2: "다음 방문 3,000원 할인권 증정"
+      },
+      {
+        id: "illustration_cafe", tag: "콘셉트 ④ · 일러스트", name: "따뜻한 카페 일러스트",
+        effect: "포근한 그림으로 매장 분위기 전달", benefit: "매장에 맞는 혜택을 직접 입력", difficulty: "낮음 (내용 수정)",
+        defaultTitle: "오늘의 따뜻한 혜택", defaultCondition: "방문 고객 대상", defaultBenefit1: "", defaultBenefit2: ""
+      },
+      {
+        id: "illustration_pop", tag: "콘셉트 ⑤ · 일러스트", name: "발랄한 팝아트 일러스트",
+        effect: "선명한 색감으로 이벤트 강조", benefit: "매장에 맞는 혜택을 직접 입력", difficulty: "낮음 (내용 수정)",
+        defaultTitle: "지금 만나는 특별한 혜택", defaultCondition: "방문 고객 대상", defaultBenefit1: "", defaultBenefit2: ""
+      },
+      {
+        id: "illustration_night", tag: "콘셉트 ⑥ · 일러스트", name: "감성 야경 일러스트",
+        effect: "저녁 방문 분위기 전달", benefit: "매장에 맞는 혜택을 직접 입력", difficulty: "낮음 (내용 수정)",
+        defaultTitle: "별내역에서 만나는 저녁", defaultCondition: "방문 고객 대상", defaultBenefit1: "", defaultBenefit2: ""
       }
     ];
 
@@ -1577,6 +1593,38 @@
     document.addEventListener("visibilitychange", syncPosterVisibility);
     if (reducedMotion.addEventListener) reducedMotion.addEventListener("change", syncPosterVisibility);
 
+    // 그림 전용 콘셉트는 사진 대신 자체 제작 벡터 일러스트를 사용합니다.
+    function drawIllustrationBackground(ctx, W, H, id) {
+      const palettes = {
+        illustration_cafe: ["#392234", "#a05c58", "#f8bf82"],
+        illustration_pop: ["#28245f", "#a63886", "#ffcc54"],
+        illustration_night: ["#101f46", "#234f74", "#ffd77a"]
+      };
+      const p = palettes[id]; if (!p) return false;
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, p[0]); bg.addColorStop(1, p[1]);
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+      ctx.save(); ctx.translate(W * 0.72, H * 0.22);
+      ctx.fillStyle = p[2]; ctx.globalAlpha = 0.20;
+      ctx.beginPath(); ctx.arc(0, 0, 230, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 0.78; ctx.lineWidth = 12; ctx.strokeStyle = p[2]; ctx.lineCap = "round"; ctx.lineJoin = "round";
+      if (id === "illustration_cafe") {
+        ctx.beginPath(); ctx.moveTo(-110, -45); ctx.lineTo(95, -45); ctx.lineTo(75, 100); ctx.quadraticCurveTo(-10, 150, -90, 100); ctx.closePath(); ctx.stroke();
+        ctx.beginPath(); ctx.arc(105, 10, 45, -Math.PI / 2, Math.PI / 2); ctx.stroke();
+        for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(i * 55, -75); ctx.bezierCurveTo(i * 55 - 25, -100, i * 55 + 25, -120, i * 55, -150); ctx.stroke(); }
+      } else if (id === "illustration_pop") {
+        for (let j = 0; j < 2; j++) { ctx.save(); ctx.translate(j ? -105 : 65, j ? 80 : -35); ctx.rotate(j ? 0.25 : -0.2); ctx.beginPath(); for (let i = 0; i < 16; i++) { const a = i * Math.PI / 8 - Math.PI / 2, r = i % 2 ? 55 : 110; const x = Math.cos(a) * r, y = Math.sin(a) * r; if (i === 0) ctx.moveTo(x,y); else ctx.lineTo(x,y); } ctx.closePath(); ctx.stroke(); ctx.restore(); }
+      } else {
+        ctx.beginPath(); ctx.arc(35, -60, 105, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = p[0]; ctx.beginPath(); ctx.arc(80, -85, 95, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeRect(-165, 60, 90, 135); ctx.strokeRect(-65, 20, 110, 175); ctx.strokeRect(55, 80, 110, 115);
+        for (let x = -145; x < 150; x += 40) { ctx.fillStyle = p[2]; ctx.fillRect(x, 115, 12, 15); }
+      }
+      ctx.restore();
+      const shade = ctx.createLinearGradient(0, 0, 0, H); shade.addColorStop(0, "rgba(7,12,24,0.18)"); shade.addColorStop(1, "rgba(7,12,24,0.72)");
+      ctx.fillStyle = shade; ctx.fillRect(0, 0, W, H); return true;
+    }
+
     function drawPoster(canvas, data, themeKey, ratioKey, bgIndex) {
       const target = canvas, view = posterView(target), version = ++view.version;
       canvas = document.createElement("canvas");
@@ -1598,7 +1646,9 @@
         ctx.fillStyle = grad;
         ctx.fillRect(0, 0, W, H);
 
-        if (img) {
+        if (drawIllustrationBackground(ctx, W, H, data.conceptId)) {
+          // 일러스트 콘셉트에서는 업로드 사진을 포스터에 사용하지 않습니다.
+        } else if (img) {
           const iwBase = img.naturalWidth || img.width || W;
           const ihBase = img.naturalHeight || img.height || H;
           const scale = Math.max(W / iwBase, H / ihBase);
@@ -1696,7 +1746,8 @@
       };
 
       const photos = Array.isArray(data.photos) ? data.photos : [];
-      const src = safePhotoUrl(photos[bgIndex]) || photos.map(safePhotoUrl).find(Boolean) || null;
+      const illustration = ["illustration_cafe", "illustration_pop", "illustration_night"].includes(data.conceptId);
+      const src = illustration ? null : (safePhotoUrl(photos[bgIndex]) || photos.map(safePhotoUrl).find(Boolean) || null);
       if (src) {
         const img = new Image();
         img.onload = () => finish(img);
@@ -1852,7 +1903,7 @@
       igButton.hidden = !igUrl; igButton.href = igUrl || "#";
       const placeUrl = naverPlaceUrl(data.storeNaverPlace);
       const placeButton = document.getElementById("btnStoreNaver");
-      const storeName = String(data.storeName || "").trim();
+      const storeName = document.getElementById("storeName").value.trim();
       placeButton.hidden = !placeUrl && !storeName;
       placeButton.href = placeUrl || (storeName ? "https://map.naver.com/p/search/" + encodeURIComponent("별내역 " + storeName) : "#");
       placeButton.textContent = placeUrl ? "매장 플레이스 열기 ↗" : "네이버 플레이스 검색 ↗";
