@@ -1038,14 +1038,14 @@
         <div style="display:flex;flex-direction:column;gap:12px;">
           <div class="quick-flow">
             <div class="quick-flow-title">
-              <span>매장 채널에 직접 게시</span>
+              <span>상인회 인스타그램에 직접 게시</span>
               <span style="font-size:11px;color:var(--muted);">순서대로 클릭</span>
             </div>
             <button class="btn btn-primary btn-block" id="btnModalDownloadPng" type="button">
               ① 포스터 PNG 저장 (4:5 · 1:1 · 9:16)
             </button>
             <div class="quick-step-row">
-              <a class="btn btn-insta" id="btnModalCopyAndOpen" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" hidden>매장 인스타 열기 ↗</a>
+              <a class="btn btn-insta" id="btnModalCopyAndOpen" href="https://www.instagram.com/wanjunsim/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">@wanjunsim 열기 ↗</a>
               <a class="btn" id="btnModalNaver" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" hidden>매장 플레이스 열기 ↗</a>
               <button class="btn btn-sm" id="btnModalCopyCaption" type="button" style="flex:0 0 auto;">
                 캡션만 복사
@@ -1061,7 +1061,7 @@
               <strong style="font-size:13px;">매장별 홍보 문구</strong>
               <span style="font-size:11px;color:var(--muted);">직접 게시 필요</span>
             </div>
-            <div class="chip-group" id="modalCaptionChannels"><button class="chip active" type="button" data-channel="insta">인스타그램</button><button class="chip" type="button" data-channel="naver">네이버 플레이스</button></div><div class="copy-box" id="modalCaptionBox" style="max-height:190px;"></div><p style="font-size:12px;color:var(--muted);">링크는 매장 페이지를 엽니다. 게시물은 각 매장 계정 또는 네이버 스마트플레이스에서 직접 등록하세요.</p>
+            <div class="chip-group" id="modalCaptionChannels"><button class="chip active" type="button" data-channel="insta">인스타그램</button><button class="chip" type="button" data-channel="naver">네이버 플레이스</button></div><div class="copy-box" id="modalCaptionBox" style="max-height:190px;"></div><p style="font-size:12px;color:var(--muted);">인스타그램 버튼은 상인회 @wanjunsim 프로필을 엽니다. 게시물은 직접 등록해야 하며 자동 게시되지 않습니다. 네이버 버튼은 입력된 매장 플레이스를 엽니다.</p>
           </div>
 
           <div class="form-grid">
@@ -2083,7 +2083,7 @@
 
       document.getElementById("promoModalTitle").textContent = `${rec.storeName} (${rec.storeUnit})`;
       document.getElementById("promoModalSub").textContent = STATUS_META[rec.status].label + " · " + rec.eventTitle + " · 인스타 " + (rec.storeInstagram || "미입력") + " · 플레이스 " + (rec.storeNaverPlace || "미입력");
-      [["btnModalCopyAndOpen", instagramUrl(rec.storeInstagram)], ["btnModalNaver", naverPlaceUrl(rec.storeNaverPlace)]].forEach(([id, url]) => { const el = document.getElementById(id); el.hidden = !url; el.href = url || "#"; });
+      [["btnModalCopyAndOpen", "https://www.instagram.com/wanjunsim/"], ["btnModalNaver", naverPlaceUrl(rec.storeNaverPlace)]].forEach(([id, url]) => { const el = document.getElementById(id); el.hidden = !url; el.href = url || "#"; });
       syncChipGroup("#modalCaptionChannels", "channel", "insta");
       document.getElementById("modalPostDate").value = rec.postDate || new Date().toISOString().slice(0, 10);
       document.getElementById("modalPostUrl").value = rec.postUrl || "";
