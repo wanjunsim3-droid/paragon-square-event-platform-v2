@@ -929,10 +929,10 @@
           <div class="card">
             <h2 class="card-title">
               <span>자동 생성 홍보 문구</span>
-              <div style="display:flex;gap:6px;align-items:center;">
-                <a class="btn btn-sm btn-insta" id="btnStoreInstagram" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" hidden>매장 인스타 열기 ↗</a>
-                <a class="btn btn-sm" id="btnStoreNaver" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" hidden>매장 플레이스 열기 ↗</a>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;">
                 <button class="btn btn-sm" id="btnCopyCaption" type="button">원클릭 복사</button>
+                <a class="btn btn-sm btn-insta" id="btnStoreInstagram" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;" hidden>매장 인스타 열기 ↗</a>
+                <a class="btn btn-sm" id="btnStoreNaver" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;background:#03c75a;color:white;border-color:#03c75a;" hidden>매장 플레이스 열기 ↗</a>
               </div>
             </h2>
             <div class="chip-group" id="captionChannelChips" style="margin-bottom:8px;">
@@ -1485,6 +1485,20 @@
       return y + chosenLines.length * lh;
     }
 
+    // 할인 혜택이 있는 제목은 독립된 노란 강조 줄로 표시합니다.
+    function drawEventTitle(ctx, text, x, y, maxWidth, ratioKey) {
+      const match = String(text || "").match(/\d+(?:\.\d+)?\s*%\s*할인/);
+      if (!match) return drawBalancedTitle(ctx, text, x, y, maxWidth, ratioKey);
+      const rest = String(text).replace(match[0], "").trim();
+      let end = rest ? drawBalancedTitle(ctx, rest, x, y, maxWidth, ratioKey) : y;
+      let size = ratioKey === "1:1" ? 80 : 90;
+      ctx.font = "900 " + size + "px sans-serif";
+      while (ctx.measureText(match[0]).width > maxWidth && size > 48) { size -= 2; ctx.font = "900 " + size + "px sans-serif"; }
+      ctx.fillStyle = "#FFD84D";
+      ctx.fillText(match[0], x, end + 6);
+      return end + Math.round(size * 1.24);
+    }
+
     // Effects are transient view state: the shared record schema remains unchanged.
     const posterViews = new WeakMap();
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1593,7 +1607,7 @@
           ctx.drawImage(img, (W - iw) / 2, (H - ih) / 2, iw, ih);
           const overlay = ctx.createLinearGradient(0, 0, 0, H);
           overlay.addColorStop(0, "rgba(7,12,24,0.52)");
-          overlay.addColorStop(0.45, "rgba(7,12,24,0.48)");
+          overlay.addColorStop(0.45, "rgba(7,12,24,0.55)");
           overlay.addColorStop(1, "rgba(7,12,24,0.92)");
           ctx.fillStyle = overlay;
           ctx.fillRect(0, 0, W, H);
@@ -1602,45 +1616,38 @@
           ctx.beginPath(); ctx.arc(W - 140, 180, 260, 0, Math.PI * 2); ctx.fill();
         }
 
-        // Outer frame
-        ctx.strokeStyle = theme.accent;
-        ctx.globalAlpha = 0.44;
-        ctx.lineWidth = 4;
-        ctx.strokeRect(36, 36, W - 72, H - 72);
-        ctx.globalAlpha = 1;
-
         // Keep essential Story text clear of the top and bottom app overlays.
         const badgeY = isStory ? 250 : 78;
         // Top badge
         ctx.fillStyle = theme.badgeBg;
-        ctx.fillRect(72, badgeY, 430, 56);
+        ctx.fillRect(96, badgeY, 430, 56);
         ctx.fillStyle = theme.badgeText;
         ctx.font = "800 24px sans-serif";
-        ctx.fillText("별내역 파라곤스퀘어 · 상인회 승인", 98, badgeY + 36);
+        ctx.fillText("별내역 파라곤스퀘어 · 상인회 승인", 122, badgeY + 36);
 
         // Unit chip
         const unitText = data.storeUnit || "매장";
         ctx.fillStyle = theme.accent;
-        ctx.fillRect(W - 220, badgeY, 148, 56);
+        ctx.fillRect(W - 244, badgeY, 148, 56);
         ctx.fillStyle = "#0b1120";
         ctx.font = "900 26px sans-serif";
         ctx.textAlign = "center";
-        ctx.fillText(unitText, W - 146, badgeY + 37);
+        ctx.fillText(unitText, W - 170, badgeY + 37);
         ctx.textAlign = "left";
 
         // Store & Balanced Title
         const topY = isStory ? 530 : (ratioKey === "1:1" ? 245 : 335);
         ctx.fillStyle = theme.accentSoft;
         ctx.font = "700 32px sans-serif";
-        ctx.fillText(`${data.storeName} · ${data.storeCategory || ""}`, 78, topY);
+        ctx.fillText(`${data.storeName} · ${data.storeCategory || ""}`, 102, topY);
 
         ctx.fillStyle = theme.text;
-        const afterTitle = drawBalancedTitle(
+        const afterTitle = drawEventTitle(
           ctx,
           data.eventTitle || "이벤트 행사명",
-          78,
+          102,
           topY + (ratioKey === "1:1" ? 78 : 88),
-          W - 156,
+          W - 204,
           ratioKey
         );
 
@@ -1653,35 +1660,35 @@
         const cardY = H - (isStory ? 800 : (ratioKey === "1:1" ? 415 : 475));
         const cardH = ratioKey === "1:1" ? 236 : 276;
         ctx.fillStyle = theme.cardBg;
-        ctx.fillRect(72, cardY, W - 144, cardH);
+        ctx.fillRect(96, cardY, W - 192, cardH);
         ctx.fillStyle = theme.accent;
-        ctx.fillRect(72, cardY, 10, cardH);
+        ctx.fillRect(96, cardY, 10, cardH);
 
         ctx.fillStyle = theme.badgeText;
         ctx.font = "800 24px sans-serif";
-        ctx.fillText("EVENT BENEFIT", 112, cardY + 52);
+        ctx.fillText("EVENT BENEFIT", 136, cardY + 52);
 
         ctx.fillStyle = "#ffffff";
         ctx.font = "800 38px sans-serif";
-        wrapCanvasText(ctx, `1. ${data.benefit1 || "대표 혜택"}`, 112, cardY + 114, W - 220, 48, 2);
+        wrapCanvasText(ctx, `1. ${data.benefit1 || "대표 혜택"}`, 136, cardY + 114, W - 268, 48, 2);
 
         if (data.benefit2) {
           ctx.fillStyle = "#e2e8f0";
           ctx.font = "700 32px sans-serif";
-          wrapCanvasText(ctx, `2. ${data.benefit2}`, 112, cardY + 188, W - 220, 42, 2);
+          wrapCanvasText(ctx, `2. ${data.benefit2}`, 136, cardY + 188, W - 268, 42, 2);
         }
 
         // Footer bar (no collision with sample graphics)
         ctx.fillStyle = "rgba(7,12,24,0.68)";
         const footerY = H - (isStory ? 400 : 142);
-        ctx.fillRect(72, footerY, W - 144, 68);
+        ctx.fillRect(96, footerY, W - 192, 68);
         ctx.fillStyle = "#cbd5e1";
         ctx.font = "600 25px sans-serif";
-        ctx.fillText(`기간: ${data.eventPeriod || "상시 진행"}`, 94, footerY + 43);
+        ctx.fillText(`기간: ${data.eventPeriod || "상시 진행"}`, 118, footerY + 43);
         ctx.textAlign = "right";
         ctx.fillStyle = theme.accentSoft;
         ctx.font = "800 26px sans-serif";
-        ctx.fillText(`문의: ${data.eventInquiry || data.storePhone || "010-0000-0000"}`, W - 94, footerY + 43);
+        ctx.fillText(`문의: ${data.eventInquiry || data.storePhone || "010-0000-0000"}`, W - 118, footerY + 43);
         ctx.textAlign = "left";
         view.base = canvas;
         refreshPosterAnimation(target);
@@ -1840,7 +1847,15 @@
       const data = getFormDraftData();
       drawPoster(document.getElementById("previewCanvas"), data, state.previewTheme, state.previewRatio, state.previewBg);
       document.getElementById("captionPreview").textContent = buildCaption(data, state.captionChannel);
-      [["btnStoreInstagram", instagramUrl(data.storeInstagram)], ["btnStoreNaver", naverPlaceUrl(data.storeNaverPlace)]].forEach(([id, url]) => { const el = document.getElementById(id); el.hidden = !url; el.href = url || "#"; });
+      const igUrl = instagramUrl(data.storeInstagram);
+      const igButton = document.getElementById("btnStoreInstagram");
+      igButton.hidden = !igUrl; igButton.href = igUrl || "#";
+      const placeUrl = naverPlaceUrl(data.storeNaverPlace);
+      const placeButton = document.getElementById("btnStoreNaver");
+      const storeName = String(data.storeName || "").trim();
+      placeButton.hidden = !placeUrl && !storeName;
+      placeButton.href = placeUrl || (storeName ? "https://map.naver.com/p/search/" + encodeURIComponent("별내역 " + storeName) : "#");
+      placeButton.textContent = placeUrl ? "매장 플레이스 열기 ↗" : "네이버 플레이스 검색 ↗";
     }
 
     function clearForm() {
