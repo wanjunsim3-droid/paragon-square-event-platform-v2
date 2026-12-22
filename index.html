@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>별내역 파라곤스퀘어 | 이벤트 신청 · 상인회 승인 즉시 홍보 플랫폼</title>
+  <title>별내역 파라곤스퀘어 | 이벤트 신청 · 승인 즉시 홍보 플랫폼</title>
   <style>
     :root {
       --bg: #070c18;
@@ -747,14 +747,14 @@
         <div class="brand-mark">PS</div>
         <div>
           <h1>별내역 파라곤스퀘어</h1>
-          <p>이벤트 신청 · 상인회 승인 즉시 홍보 플랫폼</p>
+          <p>이벤트 신청 · 승인 즉시 홍보 플랫폼</p>
         </div>
       </div>
 
       <nav class="nav-tabs" aria-label="화면 전환">
         <button class="tab-btn active" data-tab="apply" type="button">사장님 신청</button>
         <button class="tab-btn" data-tab="admin" type="button">
-          상인회 승인 · 홍보 보드
+          승인 · 홍보 보드
           <span class="badge-count" id="navPendingBadge" hidden>0</span>
         </button>
       </nav>
@@ -771,7 +771,7 @@
       <div class="flow-steps">
         <span class="flow-pill"><strong>1. 매장 사진 3장 접수</strong> (사장님)</span>
         <span>→</span>
-        <span class="flow-pill"><strong>2. 상인회 승인</strong></span>
+        <span class="flow-pill"><strong>2. 승인</strong></span>
         <span>→</span>
         <span class="flow-pill"><strong>3. 매장 인스타그램·네이버 플레이스 홍보</strong> (사장님이 직접 게시)</span>
       </div>
@@ -884,7 +884,7 @@
               <p>상인회는 신청 접수 및 검토를 위해 연락처, 매장 채널 정보와 매장 사진을 수집·보관합니다. 연락처·채널 정보·행사 내용·사진은 승인 후 홍보물 제작 및 공개에 사용될 수 있습니다.</p>
               <button type="button" id="permissionAck" role="checkbox" aria-checked="false" style="display:flex;align-items:center;gap:6px;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;padding:8px 0;"><span class="consent-marker" aria-hidden="true"></span><span>위 수집·보관 및 승인 후 홍보물 제작·공개 목적의 사용에 동의합니다. (필수)</span></button>
               <button class="btn btn-primary btn-block" id="btnSubmitApplication" type="button">
-                신청 제출 (상인회 승인 대기)
+                신청 제출 (승인 대기)
               </button>
             </div>
           </div>
@@ -946,7 +946,7 @@
       </div>
     </section>
 
-    <!-- Tab 2: 상인회 승인 · 홍보 보드 -->
+    <!-- Tab 2: 승인 · 홍보 보드 -->
     <section id="panel-admin" class="tab-panel">
       <div id="adminLogin" class="card"><h2>관리자 로그인</h2><p>상인회 관리자 계정으로 로그인하세요.</p><form id="loginForm"><label for="adminEmail">이메일</label><input class="input" id="adminEmail" type="email" autocomplete="username" required><label for="adminPassword">비밀번호</label><input class="input" id="adminPassword" type="password" autocomplete="current-password" required><button class="btn btn-primary" type="submit">로그인</button></form><p id="loginError" role="alert"></p></div>
       <div id="adminContent" hidden><div class="toolbar"><button class="btn" id="btnRefresh" type="button">신청 목록 새로고침</button><button class="btn" id="btnLogout" type="button">로그아웃</button></div><p id="adminError" role="alert"></p>
@@ -1623,7 +1623,7 @@
         ctx.fillRect(96, badgeY, 430, 56);
         ctx.fillStyle = theme.badgeText;
         ctx.font = "800 24px sans-serif";
-        ctx.fillText("별내역 파라곤스퀘어 · 상인회 승인", 122, badgeY + 36);
+        ctx.fillText("별내역 파라곤스퀘어 · 승인", 122, badgeY + 36);
 
         // Unit chip
         const unitText = data.storeUnit || "매장";
